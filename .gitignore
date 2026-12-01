@@ -1,3 +1,6 @@
 PROTOTIPO*.pdf
 .vercel/
 tmp/
+data/
+node_modules/
+dist/
