@@ -104,13 +104,7 @@ async function landing() {
     </section>
     <section class="section">
       <div class="container">
-        <div class="landing-split landing-process">
-          <div class="section-head"><h2>Da busca à candidatura</h2><p>Veja como a LunoJob funciona para quem procura trabalho.</p></div>
-          <figure class="job-photo">
-            <img src="${asset("assets/equipe.webp")}" alt="Colegas reunidos em uma mesa de trabalho com notebooks." width="840" height="560" loading="lazy">
-            <figcaption><a class="photo-source text-link" href="https://unsplash.com/photos/QckxruozjRg" aria-label="Unsplash, fonte da foto de Annie Spratt">Unsplash</a></figcaption>
-          </figure>
-        </div>
+        <div class="section-head"><h2>Da busca à candidatura</h2><p>Veja como a LunoJob funciona para quem procura trabalho.</p></div>
         <ol class="feature-grid landing-steps">
           <li class="feature"><h3>Encontre vagas que combinam com você</h3><p>Filtre por palavra-chave, localização e formato de trabalho. Confira os requisitos antes de se candidatar.</p></li>
           <li class="feature"><h3>${isDemo ? "Revise e confirme a candidatura" : "Prepare seu perfil uma vez"}</h3><p>${isDemo ? "Confira o cargo e a empresa antes de simular o envio." : "Reúna suas habilidades e experiências e anexe seu currículo para usar nas próximas candidaturas."}</p></li>

@@ -39,7 +39,7 @@ const localQueries = {
   run: (sql, ...args) => db.prepare(sql).run(...args),
 };
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ico':'image/x-icon'};
-const staticFiles = new Set(['/styles.css', '/app.js', '/logo.svg', '/assets/equipe.webp']);
+const staticFiles = new Set(['/styles.css', '/app.js', '/logo.svg']);
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
