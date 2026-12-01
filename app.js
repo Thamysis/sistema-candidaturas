@@ -55,7 +55,7 @@ const header = () =>
 const footer = () =>
   `<footer class="site-footer"><div class="container footer-inner">${brand()}<span>© ${new Date().getFullYear()} LunoJob · Foto de <a class="text-link" href="https://unsplash.com/photos/QckxruozjRg">Annie Spratt no Unsplash</a></span></div></footer>`;
 const shell = (content) =>
-  `${header()}<main id="main" tabindex="-1">${isDemo ? '<p class="demo-banner">Demonstração acadêmica. As vagas são fictícias e nenhuma candidatura é enviada a empresas.</p>' : ""}${content}</main>${footer()}`;
+  `${header()}<main id="main" tabindex="-1">${content}</main>${footer()}`;
 const empty = (title, text, button = "", heading = "h3") =>
   `<div class="empty"><div class="empty-icon" aria-hidden="true">✦</div><${heading}>${e(title)}</${heading}><p>${e(text)}</p>${button}</div>`;
 const statusLabel = {

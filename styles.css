@@ -360,12 +360,6 @@ a, button, input, select, summary { touch-action: manipulation; }
 .hero-grid { overflow-wrap: anywhere; }
 .a11y-toolbar, .form-actions, .applicant-head { flex-wrap: wrap; }
 .a11y-toolbar > * { max-inline-size: 100%; }
-.demo-banner {
-  margin: 0;
-  padding: .65rem max(1rem, calc((100% - 1160px) / 2));
-  background: var(--sky);
-  border-bottom: 1px solid var(--line);
-}
 .wizard-tabs {
   display: flex;
   flex-wrap: wrap;
