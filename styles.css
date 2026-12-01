@@ -398,3 +398,21 @@ body.high-contrast button[aria-disabled="true"] { opacity: 1; }
   .auth-layout { grid-template-columns: minmax(0, 1fr); }
   .auth-side { display: none; }
 }
+
+.job-photo { position: relative; margin: 1.25rem 0; }
+.job-photo img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+.job-photo figcaption { position: absolute; inset: .35rem .35rem auto auto; max-inline-size: calc(100% - .7rem); }
+.job-photo a {
+  display: inline-grid;
+  align-content: center;
+  min-block-size: 44px;
+  padding: .25em .65em;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--paper);
+  color: var(--lilac-dark);
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}

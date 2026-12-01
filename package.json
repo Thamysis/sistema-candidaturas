@@ -4,18 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "seed": "node server.js --seed",
+    "start": "node build-demo.js && node server.js",
     "build": "node build-demo.js",
-    "dev": "node --watch server.js",
-    "test": "node --test",
-    "build:vercel": "node build-vercel.js"
+    "dev": "node build-demo.js && node --watch server.js",
+    "test": "node --test"
   },
-  "engines": {
-    "node": ">=22.13.0"
-  },
-  "dependencies": {
-    "@libsql/client": "0.18.0",
-    "@tursodatabase/serverless": "1.4.1"
-  }
+  "engines": { "node": ">=22.13.0" }
 }

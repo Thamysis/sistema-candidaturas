@@ -35,13 +35,14 @@
     <h2 class="subhead">Fluxo para avaliação</h2>
     <ol>
       <li>Na página inicial, selecione <strong>Explorar vagas</strong>.</li>
-      <li>Busque por <strong>atendimento</strong> e abra <strong>Assistente de atendimento</strong>, da Biblioteca Horizonte.</li>
+      <li>Busque por <strong>atendimento</strong> e abra <strong>Assistente de atendimento em biblioteca</strong>, da Biblioteca Horizonte.</li>
       <li>Abra <strong>Requisitos da vaga</strong> e leia a seção <strong>Acessibilidade e adaptações</strong>. A descrição informa como a seleção pode ser realizada e quando serão comunicadas as etapas.</li>
-      <li>Selecione <strong>Continuar na demonstração</strong>. Na revisão, confira o cargo e a empresa e selecione <strong>Enviar candidatura</strong>.</li>
+      <li>Selecione <strong>Já tenho conta</strong> e entre como Clara Luz com o acesso fictício do README. Revise o cargo e a empresa e selecione <strong>Enviar candidatura</strong>.</li>
       <li>Leia a confirmação na página da vaga. Selecione <strong>Ver minhas candidaturas</strong> e confirme a etapa <strong>Enviada</strong>.</li>
     </ol>
     <h2 class="subhead">Conteúdo e funcionamento</h2>
-    <p>A demonstração oferece duas vagas com descrições, requisitos e adaptações próprios. As empresas são fictícias e o registro de candidatura fica na sessão da aba. A aplicação com conta retoma a vaga escolhida após o cadastro ou login e permite anexar currículo opcional em PDF, DOC ou DOCX de até 2 MB.</p>
+    <p>Três vagas e duas candidaturas fictícias já vêm com a aplicação. O formulário de cadastro abre o painel simulado e descarta a senha digitada. O login valida os acessos fictícios do README. O fluxo roda no navegador, e as alterações permanecem na sessão da aba.</p>
+    <p>A vaga de biblioteca contém uma ilustração com texto alternativo e crédito no canto superior direito. <a href="https://unsplash.com/photos/books-on-shelves-in-a-modern-library-reading-area-kmVR1xWdSxs">Foto de Leo Okuyama no Unsplash</a>.</p>
     <h2 class="subhead">Identidade visual e revisão do protótipo</h2>
     <p>As referências editáveis disponíveis usam azul nas telas anteriores de cadastro e perfil do InfoJobs e currículo do LinkedIn. A LunoJob padroniza cabeçalho, menu, rodapé e controles em azul-marinho e lilás. A revisão remove a numeração “Página 2 de 3” e identifica a ação final como “Enviar candidatura”. O perfil conserva quatro blocos com progresso visível e confirma o salvamento ao avançar ou concluir. Essas mudanças foram implementadas com apoio do Codex.</p>
     <p>A comparação abrange as três telas editáveis disponíveis. A conferência com o arquivo publicado no Figma e os demais materiais anteriores depende do acesso a esses arquivos.</p>
@@ -71,12 +72,12 @@
     <p class="eyebrow">LunoJob • Documento complementar</p>
     <h2 id="validation">Implementação e validação</h2>
     <h3>Tecnologias e instruções dadas à IA</h3>
-    <p>HTML, CSS e JavaScript compõem o front-end. A aplicação com conta usa Node.js e SQLite. A demonstração usa armazenamento de sessão no navegador. A interface integra VLibras, DM Sans e Manrope. Os testes de navegador usaram Playwright e axe-core.</p>
+    <p>HTML, CSS e JavaScript compõem o front-end. A publicação na Vercel é estática e usa armazenamento de sessão no navegador. Node.js permite gerar e servir a versão local. A interface integra VLibras, DM Sans e Manrope. Os testes de navegador usaram Playwright e axe-core.</p>
     <p>A instrução desta revisão ao OpenAI Codex foi “Revise e faça o que está faltando TUDO” e “go all”, em referência ao checklist da disciplina. Interações anteriores registradas no PDF do projeto pediram restaurar a paleta anterior, ampliar a página inicial, centralizar as colunas de autenticação no desktop e corrigir a visibilidade do cabeçalho e do botão de mostrar senha em alto contraste.</p>
     <h3>Resultados dos testes</h3>
     <ul>
-      <li>A API aceitou o login das contas fictícias de candidato e recrutador, rejeitou tentativas com senha incorreta e encerrou o acesso ao sair. No Chrome, o fluxo autenticado passou por publicar e buscar vaga, salvar perfil, anexar e baixar currículo, enviar e retirar candidatura e atualizar a etapa com foco preservado.</li>
-      <li>Cinco telas foram verificadas em 320, 375, 768, 1024 e 1440 px, com texto a 100% e 200%, sem rolagem horizontal. O axe-core não apontou violações da seleção de regras WCAG A/AA nas cinco telas amostradas, com verificações adicionais em alto contraste. O widget externo ficou fora dessa varredura.</li>
+      <li>O navegador rejeitou o login com senha incorreta e abriu o painel com os acessos de demonstração. A simulação passou por cadastro, busca, candidatura e atualização da etapa sem chamadas à API.</li>
+      <li>Na versão atual, a imagem e o crédito foram verificados a 320 px, com texto a 200%. O axe-core foi usado nas telas de vaga, erro de login e acompanhamento de candidaturas. O widget externo ficou fora dessa varredura.</li>
       <li>Na demonstração, o teclado permitiu buscar, revisar e acompanhar. Escape fechou o menu e restaurou o foco. O botão oficial do VLibras abriu o painel com Enter em 320 px. A qualidade da tradução e o comportamento com leitor de tela ainda precisam de avaliação.</li>
       <li>Contrastes medidos: texto principal 14,24:1, texto secundário 7,35:1, botão principal 7,42:1, texto do botão em alto contraste 13,67:1 e borda do campo sobre branco 4,76:1.</li>
     </ul>
@@ -85,7 +86,7 @@
       <p>O fluxo pôde ser concluído em verificação técnica com teclado e texto ampliado. O grau de autonomia de pessoas idosas e autistas permanece indeterminado. A avaliação com pelo menos uma pessoa do público-alvo deve registrar conclusão com ou sem ajuda, dificuldades observadas e a relação com os desafios das entregas anteriores. O grupo deve acompanhar a sessão e entregar os dois formulários oficiais e o registro solicitado até 08/12/2026.</p>
     </div>
     <h3>Links para avaliação</h3>
-    <p><strong>Aplicação atualizada.</strong> Pacote estático pronto. O endereço público existente ainda apresenta a versão anterior.</p>
+    <p><strong>Aplicação.</strong> O pacote estático atualizado está pronto para publicar na Vercel. O endereço da entrega deve ser conferido após o deploy.</p>
     <p><a href="https://www.figma.com/design/pXoJJgB4i7cTTMF5NEfaxq/COPIA---Prototipando-Solu%C3%A7%C3%B5es---Pessoas-idosas--dificuldades-e-implica%C3%A7%C3%B5es-para-o-design--Copy-?node-id=0-1&amp;p=f">Abrir o projeto no Figma</a>. A permissão de visualização pelo link ainda precisa ser confirmada.</p>
   </section>
 </main>

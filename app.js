@@ -1,8 +1,9 @@
+import { createDemo } from "./demo.js";
+
 const app = document.querySelector("#app");
-const isDemo = document.documentElement.hasAttribute("data-demo");
-const route = () => new URL(isDemo ? location.hash.slice(1) || "/" : location.href, location.origin);
-const href = (path) => isDemo ? `#${path}` : path;
-const asset = (path) => isDemo ? `./${path}` : `/${path}`;
+const demo = createDemo();
+const route = () => new URL(location.hash.startsWith("#/") ? location.hash.slice(1) : "/", "https://lunojob.invalid");
+const href = (path) => `#${path}`;
 let user = null;
 let toastTimer;
 const e = (v = "") =>
@@ -24,21 +25,7 @@ const formData = (form) => {
   }
   return obj;
 };
-const api = async (path, options = {}) => {
-  if (isDemo) return demo.api(path, options);
-  const r = await fetch(`/api${path}`, {
-    credentials: "same-origin",
-    headers: { "Content-Type": "application/json" },
-    ...options,
-  });
-  const data = await r.json();
-  if (!r.ok) {
-    const error = new Error(data.error || "Não foi possível concluir a ação.");
-    error.status = r.status;
-    throw error;
-  }
-  return data;
-};
+const { api } = demo;
 const post = (path, data, method = "POST") =>
   api(path, { method, body: JSON.stringify(data) });
 const toast = (message) => {
@@ -49,11 +36,12 @@ const toast = (message) => {
   toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
 };
 const brand = () =>
-  `<a class="brand" href="/" data-link aria-label="LunoJob, página inicial"><img src="${asset("logo.svg")}" alt="" width="37" height="37"><span>Luno<span>Job</span></span></a>`;
+  `<a class="brand" href="/" data-link aria-label="LunoJob, página inicial"><img src="./logo.svg" alt="" width="37" height="37"><span>Luno<span>Job</span></span></a>`;
 const header = () =>
-  `<header class="site-header"><div class="container header-inner">${brand()}<button class="mobile-menu" type="button" aria-label="Menu principal" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span></button><nav id="main-nav" class="nav" aria-label="Navegação principal"><a href="/vagas" data-link${route().pathname === "/vagas" ? ' aria-current="page"' : ""}>Encontrar vagas</a>${isDemo ? (user ? `<a href="/candidaturas" data-link>Minhas candidaturas</a><button class="button-quiet" type="button" data-action="logout">Reiniciar demonstração</button>` : "") : user ? `<a href="/painel" data-link>Meu painel</a><a href="/perfil" data-link>Meu perfil</a><div class="nav-actions"><button class="button-quiet" type="button" data-action="logout">Sair</button></div>` : `<div class="nav-actions"><a href="/entrar" data-link>Entrar</a><a class="button" href="/cadastro" data-link>Criar conta</a></div>`}</nav></div></header>`;
+  `<header class="site-header"><div class="container header-inner">${brand()}<button class="mobile-menu" type="button" aria-label="Menu principal" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span></button><nav id="main-nav" class="nav" aria-label="Navegação principal"><a href="/vagas" data-link${route().pathname === "/vagas" ? ' aria-current="page"' : ""}>Encontrar vagas</a>${user ? `<a href="/painel" data-link>Meu painel</a><a href="/perfil" data-link>Meu perfil</a><div class="nav-actions"><button class="button-quiet" type="button" data-action="logout">Sair</button></div>` : `<div class="nav-actions"><a href="/entrar" data-link>Entrar</a><a class="button" href="/cadastro" data-link>Criar conta</a></div>`}</nav></div></header>`;
 const footer = () =>
   `<footer class="site-footer"><div class="container footer-inner">${brand()}<span>© ${new Date().getFullYear()} LunoJob</span></div></footer>`;
+const resumeAttributes = (resume) => resume ? `href="${e(resume.href)}" download="${e(resume.name)}"` : "hidden";
 const shell = (content) =>
   `${header()}<main id="main" tabindex="-1">${content}</main>${footer()}`;
 const empty = (title, text, button = "", heading = "h3") =>
@@ -69,7 +57,7 @@ const statusLabel = {
 const status = (s) =>
   `<span class="status ${e(s)}">${statusLabel[s] || e(s)}</span>`;
 const jobCard = (j, mine = false, heading = "h3") =>
-  `<article class="job-card"><div><div class="job-meta"><span class="tag purple">${e(j.workplace)}</span>${mine ? status(j.status) : ""}</div><${heading}><a href="/vagas/${j.id}" data-link>${e(j.title)}</a></${heading}><p class="muted">${e(j.company)}</p></div><div class="job-meta"><span class="tag"><span aria-hidden="true">⌖</span> ${e(j.location)}</span><span class="tag">${e(j.contract)}</span>${j.salary ? `<span class="tag">${e(j.salary)}</span>` : ""}</div><div class="card-foot"><span class="muted">${mine ? `${j.applicantCount} candidatura${j.applicantCount === 1 ? "" : "s"}` : isDemo ? "Vaga demonstrativa" : `Publicada em ${date(j.created_at)}`}</span><a class="text-link" href="${mine ? `/vagas/${j.id}/candidaturas` : `/vagas/${j.id}`}" data-link aria-label="${mine ? "Ver candidaturas para" : "Ver vaga:"} ${e(j.title)}">${mine ? "Ver candidaturas" : "Ver vaga"} <span aria-hidden="true">→</span></a></div></article>`;
+  `<article class="job-card"><div><div class="job-meta"><span class="tag purple">${e(j.workplace)}</span>${mine ? status(j.status) : ""}</div><${heading}><a href="/vagas/${j.id}" data-link>${e(j.title)}</a></${heading}><p class="muted">${e(j.company)}</p></div><div class="job-meta"><span class="tag"><span aria-hidden="true">⌖</span> ${e(j.location)}</span><span class="tag">${e(j.contract)}</span>${j.salary ? `<span class="tag">${e(j.salary)}</span>` : ""}</div><div class="card-foot"><span class="muted">${mine ? `${j.applicantCount} candidatura${j.applicantCount === 1 ? "" : "s"}` : `Publicada em ${date(j.created_at)}`}</span><a class="text-link" href="${mine ? `/vagas/${j.id}/candidaturas` : `/vagas/${j.id}`}" data-link aria-label="${mine ? "Ver candidaturas para" : "Ver vaga:"} ${e(j.title)}">${mine ? "Ver candidaturas" : "Ver vaga"} <span aria-hidden="true">→</span></a></div></article>`;
 async function landing() {
   const jobs = (await api("/jobs")).jobs.slice(0, 3);
   return shell(
@@ -78,15 +66,15 @@ async function landing() {
         <div>
           <span class="eyebrow">Bem-vindo à LunoJob</span>
           <h1>O trabalho certo pode mudar <em>tudo.</em></h1>
-          <p class="hero-copy">${isDemo ? "Explore vagas de exemplo e acompanhe sua candidatura em um só lugar." : "Encontre oportunidades que fazem sentido para você. Publique vagas com clareza e acompanhe cada candidatura em um só lugar."}</p>
+          <p class="hero-copy">Encontre oportunidades que fazem sentido para você. Publique vagas com clareza e acompanhe cada candidatura em um só lugar.</p>
           <div class="hero-actions">
             <a class="button" href="/vagas" data-link>Explorar vagas <span aria-hidden="true">→</span></a>
-            ${isDemo ? "" : '<a class="button-outline" href="/cadastro?perfil=recruiter" data-link>Quero contratar</a>'}
+            <a class="button-outline" href="/cadastro?perfil=recruiter" data-link>Quero contratar</a>
           </div>
         </div>
         <div class="orbit" aria-hidden="true">
           <div class="orbit-ring"></div>
-          <div class="orbit-core"><img src="${asset("logo.svg")}" alt="" width="128" height="128"></div>
+          <div class="orbit-core"><img src="./logo.svg" alt="" width="128" height="128"></div>
           <div class="float-card float-a">Novas conexões</div>
           <div class="float-card float-b">Remoto, híbrido ou presencial</div>
           <div class="float-card float-c">Candidaturas organizadas</div>
@@ -107,19 +95,19 @@ async function landing() {
         <div class="section-head"><h2>Da busca à candidatura</h2><p>Veja como a LunoJob funciona para quem procura trabalho.</p></div>
         <ol class="feature-grid landing-steps">
           <li class="feature"><h3>Encontre vagas que combinam com você</h3><p>Filtre por palavra-chave, localização e formato de trabalho. Confira os requisitos antes de se candidatar.</p></li>
-          <li class="feature"><h3>${isDemo ? "Revise e confirme a candidatura" : "Prepare seu perfil uma vez"}</h3><p>${isDemo ? "Confira o cargo e a empresa antes de simular o envio." : "Reúna suas habilidades e experiências e anexe seu currículo para usar nas próximas candidaturas."}</p></li>
+          <li class="feature"><h3>Prepare seu perfil uma vez</h3><p>Reúna suas habilidades e experiências e anexe seu currículo para usar nas próximas candidaturas.</p></li>
           <li class="feature"><h3>Acompanhe cada candidatura</h3><p>Consulte as vagas às quais você se candidatou e acompanhe as atualizações da seleção.</p></li>
         </ol>
-        ${isDemo ? "" : '<a class="button" href="/cadastro" data-link>Criar conta de candidato</a>'}
+        <a class="button" href="/cadastro" data-link>Criar conta de candidato</a>
       </div>
     </section>
     <section class="section landing-access">
       <div class="container landing-split">
         <div class="section-head"><h2>Acessibilidade na busca e na seleção</h2><p>Use o menu de acessibilidade no topo da página para aumentar o texto ou ativar o alto contraste. O recurso VLibras também está disponível na página.</p></div>
-        <div class="panel"><h3>Consulte as adaptações da vaga</h3><p>${isDemo ? "Confira as adaptações descritas em cada vaga antes de enviar sua candidatura." : "Quando a empresa descreve os recursos e as adaptações disponíveis, essas informações aparecem na vaga. Você também pode informar no seu perfil os ajustes de que precisa."}</p><a class="text-link" href="/vagas" data-link>Consultar vagas</a></div>
+        <div class="panel"><h3>Consulte as adaptações da vaga</h3><p>Quando a empresa descreve os recursos e as adaptações disponíveis, essas informações aparecem na vaga. Você também pode informar no seu perfil os ajustes de que precisa.</p><a class="text-link" href="/vagas" data-link>Consultar vagas</a></div>
       </div>
     </section>
-    ${isDemo ? "" : `<section class="section">
+    <section class="section">
       <div class="container landing-split">
         <div class="section-head"><span class="eyebrow">Para recrutadores</span><h2>Da publicação ao acompanhamento</h2><p>Descreva o trabalho, informe as adaptações disponíveis e acompanhe as pessoas inscritas pelo painel de candidaturas.</p><a class="button" href="/cadastro?perfil=recruiter" data-link>Criar conta de recrutador</a></div>
         <ul class="landing-benefits">
@@ -127,23 +115,23 @@ async function landing() {
           <li><strong>Revise os perfis em um só lugar</strong><p>Consulte as candidaturas recebidas e atualize a etapa de cada pessoa.</p></li>
         </ul>
       </div>
-    </section>`}
+    </section>
     <section class="section jobs-preview">
       <div class="container landing-split">
         <div class="section-head"><h2>Dúvidas antes de começar</h2></div>
         <div class="landing-faq">
-          <details><summary>Preciso de conta para ver as vagas?</summary><p>${isDemo ? "Você pode consultar as vagas e simular uma candidatura sem criar conta." : "Você pode consultar as vagas sem conta. Para enviar uma candidatura, crie uma conta de candidato."}</p></details>
-          ${isDemo ? "" : `<details><summary>Quais formatos de currículo posso enviar?</summary><p>Você pode anexar um arquivo PDF, DOC ou DOCX de até 2 MB no seu perfil.</p></details>
-          <details><summary>Como publico uma vaga?</summary><p>Crie uma conta de recrutador e escolha a opção de publicar uma vaga no painel.</p></details>`}
+          <details><summary>Preciso de conta para ver as vagas?</summary><p>Você pode consultar as vagas sem conta. Para enviar uma candidatura, entre como candidato.</p></details>
+          <details><summary>Quais formatos de currículo posso enviar?</summary><p>Você pode anexar um arquivo PDF, DOC ou DOCX de até 2 MB no seu perfil.</p></details>
+          <details><summary>Como publico uma vaga?</summary><p>Crie uma conta de recrutador e escolha a opção de publicar uma vaga no painel.</p></details>
         </div>
       </div>
     </section>
-    ${isDemo ? "" : `<section class="section">
+    <section class="section">
       <div class="container"><div class="cta-band">
         <div><h2>Pronto para começar?</h2><p>Crie seu perfil e encontre a sua próxima oportunidade.</p></div>
         <a class="button" href="/cadastro" data-link>Criar conta</a>
       </div></div>
-    </section>`}`,
+    </section>`,
   );
 }
 function applicationJobId() {
@@ -158,7 +146,7 @@ function auth(kind) {
       new URLSearchParams(route().search).get("perfil") === "recruiter";
 
   return shell(
-    `<div class="auth-layout"><aside class="auth-side"><span class="eyebrow">LunoJob</span><h2>${register ? "Uma nova conexão começa com você." : "Bom ter você de volta."}</h2><p>${register ? "Crie sua conta para descobrir oportunidades ou encontrar pessoas para a sua equipe." : "Acesse seu espaço para continuar de onde parou."}</p></aside><div class="auth-panel"><div class="auth-card"><h1>${register ? "Crie sua conta" : "Entre na sua conta"}</h1><p>${register ? "Escolha como você quer usar a LunoJob." : "Acompanhe suas oportunidades e candidaturas."}</p><form class="form" id="auth-form">${register ? `<fieldset class="field" style="border:0;padding:0;margin:0"><legend style="font-weight:700;font-size:.88rem;margin-bottom:7px">Quero usar como</legend><div class="radio-row"><label class="role-option"><input type="radio" name="role" value="candidate" ${recruiter ? "" : "checked"}> Candidato</label><label class="role-option"><input type="radio" name="role" value="recruiter" ${recruiter ? "checked" : ""}> Recrutador</label></div></fieldset><div class="field"><label for="name">Nome completo</label><input id="name" name="name" autocomplete="name" required minlength="2"></div><div class="field" id="company-field" ${recruiter ? "" : "hidden"}><label for="company">Nome da empresa</label><input id="company" name="company" autocomplete="organization" ${recruiter ? "required" : ""}></div>` : ""}<div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" spellcheck="false" required></div><div class="field"><label for="password">Senha</label><div class="password-control"><input id="password" name="password" type="password" autocomplete="${register ? "new-password" : "current-password"}" required ${register ? 'minlength="8" aria-describedby="password-help"' : ""}><button type="button" class="toggle-password" aria-label="Mostrar senha" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.75"/><path class="eye-slash" d="M4 4l16 16"/></svg></button></div>${register ? '<p id="password-help" class="muted">Use pelo menos 8 caracteres, incluindo uma letra maiúscula, uma minúscula, um número e um símbolo.</p>' : ""}</div><p class="form-error" id="form-error" tabindex="-1" role="alert"></p><button class="button" type="submit">${register ? "Cadastre-se" : "Entrar"}</button></form><p class="auth-switch">${register ? `Já tem conta? <a class="text-link" href="/entrar${jobQuery}" data-link>Entrar</a>` : `Ainda não tem conta? <a class="text-link" href="/cadastro${jobQuery}" data-link>Criar conta</a>`}</p></div></div></div>`,
+    `<div class="auth-layout"><aside class="auth-side"><span class="eyebrow">LunoJob</span><h2>${register ? "Uma nova conexão começa com você." : "Bom ter você de volta."}</h2><p>${register ? "Crie sua conta para descobrir oportunidades ou encontrar pessoas para a sua equipe." : "Acesse seu espaço para continuar de onde parou."}</p></aside><div class="auth-panel"><div class="auth-card"><h1>${register ? "Crie sua conta" : "Entre na sua conta"}</h1><p>${register ? "Escolha seu perfil e preencha o cadastro com dados fictícios." : "Acompanhe suas oportunidades e candidaturas."}</p><form class="form" id="auth-form">${register ? `<fieldset class="field" style="border:0;padding:0;margin:0"><legend style="font-weight:700;font-size:.88rem;margin-bottom:7px">Quero usar como</legend><div class="radio-row"><label class="role-option"><input type="radio" name="role" value="candidate" ${recruiter ? "" : "checked"}> Candidato</label><label class="role-option"><input type="radio" name="role" value="recruiter" ${recruiter ? "checked" : ""}> Recrutador</label></div></fieldset><div class="field"><label for="name">Nome completo</label><input id="name" name="name" autocomplete="name" required minlength="2"></div><div class="field" id="company-field" ${recruiter ? "" : "hidden"}><label for="company">Nome da empresa</label><input id="company" name="company" autocomplete="organization" ${recruiter ? "required" : ""}></div>` : ""}<div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" spellcheck="false" required></div><div class="field"><label for="password">Senha</label><div class="password-control"><input id="password" name="password" type="password" autocomplete="${register ? "new-password" : "current-password"}" required ${register ? 'minlength="8" aria-describedby="password-help"' : ""}><button type="button" class="toggle-password" aria-label="Mostrar senha" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.75"/><path class="eye-slash" d="M4 4l16 16"/></svg></button></div>${register ? '<p id="password-help" class="muted">Use pelo menos 8 caracteres, incluindo uma letra maiúscula, uma minúscula, um número e um símbolo.</p>' : ""}</div><p class="form-error" id="form-error" tabindex="-1" role="alert"></p><button class="button" type="submit">${register ? "Cadastre-se" : "Entrar"}</button></form><p class="auth-switch">${register ? `Já tem conta? <a class="text-link" href="/entrar${jobQuery}" data-link>Entrar</a>` : `Ainda não tem conta? <a class="text-link" href="/cadastro${jobQuery}" data-link>Criar conta</a>`}</p></div></div></div>`,
   );
 }
 async function jobsPage() {
@@ -178,6 +166,12 @@ async function jobsPage() {
     `<div class="page-shell"><div class="container"><div class="page-heading"><div><span class="eyebrow">Oportunidades abertas</span><h1>Encontre sua próxima vaga.</h1><p class="muted">Explore posições publicadas pelas empresas na LunoJob.</p></div></div><form class="search-bar" id="search-form" role="search"><div class="field"><label for="search-q">Palavra-chave</label><input id="search-q" name="q" placeholder="Cargo, empresa ou palavra-chave" value="${e(q)}"></div><div class="field"><label for="search-location">Localização</label><input id="search-location" name="location" placeholder="Cidade ou região" value="${e(loc)}"></div><div class="field"><label for="search-workplace">Formato de trabalho</label><select id="search-workplace" name="workplace"><option value="">Todos os formatos</option>${workplaceOptions.map((x) => `<option ${work === x ? "selected" : ""}>${x}</option>`).join("")}</select></div><button class="button" type="submit">Buscar</button></form><div class="search-summary"><p class="muted" id="search-results" tabindex="-1">${jobs.length} vaga${jobs.length === 1 ? "" : "s"} encontrada${jobs.length === 1 ? "" : "s"}</p>${hasFilters ? '<a class="text-link" href="/vagas" data-link data-focus="#search-q">Limpar filtros</a>' : ""}</div>${jobs.length ? `<div class="job-grid">${jobs.map((j) => jobCard(j, false, "h2")).join("")}</div>` : empty("Nenhuma vaga encontrada", "Tente outra palavra-chave ou amplie os filtros.", "", "h2")}</div></div>`,
   );
 }
+const jobPhoto = `<figure class="job-photo">
+  <img src="./assets/biblioteca.webp" alt="Estantes de livros ao lado de um balcão curvo em uma biblioteca." width="960" height="540">
+  <figcaption><a href="https://unsplash.com/photos/books-on-shelves-in-a-modern-library-reading-area-kmVR1xWdSxs"
+    aria-label="Foto ilustrativa · Unsplash, por Leo Okuyama">Foto ilustrativa · Unsplash</a></figcaption>
+</figure>`;
+
 async function jobDetail(id) {
   const { job: j, application: a } = await api(`/jobs/${id}`),
     owner = user?.role === "recruiter" && user.id === j.recruiter_id;
@@ -192,13 +186,13 @@ async function jobDetail(id) {
       <div class="panel">
         <h1 class="detail-title">Revisar candidatura</h1>
         <p>Você está se candidatando à vaga <strong>${e(j.title)}</strong> na empresa <strong>${e(j.company)}</strong>.</p>
-        ${isDemo ? "<p>Você vai simular o envio. A demonstração dispensa currículo e dados pessoais.</p>" : `<div class="field">
+        <div class="field">
           <label for="resume">Currículo (opcional)</label>
           <small id="resume-help">PDF, DOC ou DOCX de até 2 MB.</small>
           <input id="resume" type="file" aria-describedby="resume-help resume-status resume-error" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
           <p id="resume-status" class="muted" role="status">${user.resumeName ? `Currículo anexado: ${e(user.resumeName)}` : "Nenhum currículo anexado."}</p>
           <p id="resume-error" class="form-error" role="alert"></p>
-        </div>`}
+        </div>
         <form class="form" id="apply-form" data-id="${id}">
           <p class="form-error" id="form-error" tabindex="-1" role="alert"></p>
           <div class="form-actions">
@@ -211,7 +205,7 @@ async function jobDetail(id) {
   }
 
   return shell(
-    `<div class="page-shell"><div class="container"><nav class="crumb" aria-label="Localização nesta página"><a href="/vagas" data-link>Vagas</a> <span aria-hidden="true">/</span> <span aria-current="page">${e(j.title)}</span></nav><div class="content-grid"><article class="panel"><div class="job-meta"><span class="tag purple">${e(j.workplace)}</span>${status(j.status)}</div><h1 class="detail-title">${e(j.title)}</h1><p class="muted">${e(j.company)} · ${e(j.location)} · ${e(j.contract)}${j.salary ? ` · ${e(j.salary)}` : ""}</p><div class="detail-section"><h2>Sobre a vaga</h2><p class="detail-body">${e(j.description)}</p></div>${j.requirements ? `<div class="detail-section"><h2 class="accordion-header" style="margin-bottom:0;"><button type="button" aria-expanded="false" aria-controls="req-content" id="req-btn" style="width:100%; text-align:left; background:var(--brand); color:#fff; border:none; padding:15px; font-size:1.1rem; border-radius:5px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:.5em;">Requisitos da vaga <span aria-hidden="true">▼</span></button></h2><div id="req-content" role="region" aria-labelledby="req-btn" hidden style="padding:15px; border:1px solid #ddd; border-top:none; border-radius:0 0 5px 5px;"><p class="detail-body">${e(j.requirements)}</p></div></div>` : ""}${j.accessibility ? `<div class="detail-section"><h2>Acessibilidade e adaptações</h2><p class="detail-body">${e(j.accessibility)}</p></div>` : ""}</article><aside class="side-stack"><div class="panel"><h2>${owner ? "Gerencie esta vaga" : a ? "Sua candidatura" : "Gostou da oportunidade?"}</h2>${owner ? `<p class="muted">Edite a publicação ou acompanhe as candidaturas recebidas.</p><div class="form" style="gap:10px"><a class="button" href="/vagas/${id}/candidaturas" data-link>Ver candidaturas</a><a class="button-outline" href="/vagas/${id}/editar" data-link>Editar vaga</a></div>` : a ? `<p>Você enviou a candidatura para <strong>${e(j.title)}</strong> em ${date(a.created_at)}.</p>${status(a.status)}<div style="margin-top:18px"><a class="text-link" href="/candidaturas" data-link>Ver minhas candidaturas →</a></div>` : user?.role === "candidate" ? (j.status === "open" ? `<p class="muted">Confira os detalhes antes de confirmar sua candidatura.</p><a class="button" href="/vagas/${id}?apply=1" data-link>Candidatar-se</a>` : "<p>Esta vaga não recebe mais candidaturas.</p>") : j.status !== "open" ? "<p>Esta vaga não recebe mais candidaturas.</p>" : user?.role === "recruiter" ? "<p>Entre com uma conta de candidato para se candidatar.</p>" : isDemo ? `<p>Simule a candidatura sem criar conta.</p><button class="button" type="button" data-action="demo-start" data-id="${id}">Continuar na demonstração</button>` : `<p class="muted">Use uma conta de candidato para enviar sua candidatura.</p><div class="form-actions"><a class="button" href="/cadastro?vaga=${id}" data-link>Criar conta de candidato</a><a class="button-outline" href="/entrar?vaga=${id}" data-link>Já tenho conta</a></div>`}</div>${isDemo ? "" : '<div class="notice">Informe no seu perfil as adaptações de que precisa durante o processo seletivo.</div>'}</aside></div></div></div>`,
+    `<div class="page-shell"><div class="container"><nav class="crumb" aria-label="Localização nesta página"><a href="/vagas" data-link>Vagas</a> <span aria-hidden="true">/</span> <span aria-current="page">${e(j.title)}</span></nav><div class="content-grid"><article class="panel"><div class="job-meta"><span class="tag purple">${e(j.workplace)}</span>${status(j.status)}</div><h1 class="detail-title">${e(j.title)}</h1><p class="muted">${e(j.company)} · ${e(j.location)} · ${e(j.contract)}${j.salary ? ` · ${e(j.salary)}` : ""}</p>${j.image === "biblioteca" ? jobPhoto : ""}<div class="detail-section"><h2>Sobre a vaga</h2><p class="detail-body">${e(j.description)}</p></div>${j.requirements ? `<div class="detail-section"><h2 class="accordion-header" style="margin-bottom:0;"><button type="button" aria-expanded="false" aria-controls="req-content" id="req-btn" style="width:100%; text-align:left; background:var(--brand); color:#fff; border:none; padding:15px; font-size:1.1rem; border-radius:5px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:.5em;">Requisitos da vaga <span aria-hidden="true">▼</span></button></h2><div id="req-content" role="region" aria-labelledby="req-btn" hidden style="padding:15px; border:1px solid #ddd; border-top:none; border-radius:0 0 5px 5px;"><p class="detail-body">${e(j.requirements)}</p></div></div>` : ""}${j.accessibility ? `<div class="detail-section"><h2>Acessibilidade e adaptações</h2><p class="detail-body">${e(j.accessibility)}</p></div>` : ""}</article><aside class="side-stack"><div class="panel"><h2>${owner ? "Gerencie esta vaga" : a ? "Sua candidatura" : "Gostou da oportunidade?"}</h2>${owner ? `<p class="muted">Edite a publicação ou acompanhe as candidaturas recebidas.</p><div class="form" style="gap:10px"><a class="button" href="/vagas/${id}/candidaturas" data-link>Ver candidaturas</a><a class="button-outline" href="/vagas/${id}/editar" data-link>Editar vaga</a></div>` : a ? `<p>Você enviou a candidatura para <strong>${e(j.title)}</strong> em ${date(a.created_at)}.</p>${status(a.status)}<div style="margin-top:18px"><a class="text-link" href="/candidaturas" data-link>Ver minhas candidaturas →</a></div>` : user?.role === "candidate" ? (j.status === "open" ? `<p class="muted">Confira os detalhes antes de confirmar sua candidatura.</p><a class="button" href="/vagas/${id}?apply=1" data-link>Candidatar-se</a>` : "<p>Esta vaga não recebe mais candidaturas.</p>") : j.status !== "open" ? "<p>Esta vaga não recebe mais candidaturas.</p>" : user?.role === "recruiter" ? "<p>Entre com uma conta de candidato para se candidatar.</p>" : `<p class="muted">Use uma conta de candidato para enviar sua candidatura.</p><div class="form-actions"><a class="button" href="/cadastro?vaga=${id}" data-link>Criar conta de candidato</a><a class="button-outline" href="/entrar?vaga=${id}" data-link>Já tenho conta</a></div>`}</div><div class="notice">Informe no seu perfil as adaptações de que precisa durante o processo seletivo.</div></aside></div></div></div>`,
   );
 }
 async function dashboard() {
@@ -244,7 +238,7 @@ async function dashboard() {
   );
 }
 async function applicationsPage() {
-  if (!user || user.role !== "candidate") return navigate(isDemo ? "/vagas" : "/painel");
+  if (!user || user.role !== "candidate") return navigate(user ? "/painel" : "/entrar");
   const rows = (await api("/applications")).applications;
   return shell(
     `<div class="page-shell"><div class="container"><div class="page-heading"><div><span class="eyebrow">Seu percurso</span><h1>Minhas candidaturas</h1><p class="muted">Acompanhe o andamento das oportunidades que você escolheu.</p></div><a class="button-outline" href="/vagas" data-link>Explorar vagas</a></div>${rows.length ? `<div class="dashboard-list">${rows.map((a) => `<div class="dashboard-row"><div><h2><a href="/vagas/${a.job_id}" data-link>${e(a.title)}</a></h2><p>${e(a.company)} · ${e(a.location)} · Enviada em ${date(a.created_at)}</p></div><div class="inline-actions">${status(a.status)}<button class="button-quiet" type="button" data-action="withdraw" data-id="${a.id}">Retirar candidatura</button></div></div>`).join("")}</div>` : empty("Você ainda não se candidatou", "Explore as vagas disponíveis e encontre uma oportunidade.", '<a class="button" href="/vagas" data-link>Ver vagas</a>')}</div></div>`,
@@ -364,7 +358,7 @@ async function profile() {
                 <input id="resume" type="file" aria-describedby="resume-status resume-error" accept=".pdf,.doc,.docx">
                 <p id="resume-status" class="muted" role="status">${user.resumeName ? `Currículo anexado: ${e(user.resumeName)}` : "Nenhum currículo anexado."}</p>
                 <p id="resume-error" class="form-error" role="alert"></p>
-                <a id="resume-download" class="text-link" href="/api/me/resume" ${user.resumeName ? "" : "hidden"}>Baixar currículo salvo</a>
+                <a id="resume-download" class="text-link" ${resumeAttributes(demo.resume())}>Baixar currículo salvo</a>
               </div>
             </div>
           </aside>
@@ -387,15 +381,14 @@ async function recruiterApplications(id) {
   if (!user || user.role !== "recruiter") return navigate("/painel");
   const { job, applications: rows } = await api(`/jobs/${id}/applications`);
   return shell(
-    `<div class="page-shell"><div class="container"><div class="crumb"><a href="/painel" data-link>Meu painel</a> / Candidaturas</div><div class="page-heading"><div><span class="eyebrow">${e(job.company)}</span><h1>Candidaturas para ${e(job.title)}</h1><p class="muted">${rows.length} pessoa${rows.length === 1 ? "" : "s"} se candidatou${rows.length === 1 ? "" : "ram"}.</p></div><a class="button-outline" href="/vagas/${id}/editar" data-link>Editar vaga</a></div>${rows.length ? `<div class="content-grid"><div class="panel"><h2>Candidatos</h2>${rows.map((a) => `<article class="applicant"><div class="applicant-head"><div><h3>${e(a.name)}</h3><span class="muted">${e(a.headline || a.location || "Perfil de candidato")}</span></div>${status(a.status)}</div><p><strong>E-mail:</strong> <a class="text-link" href="mailto:${e(a.email)}">${e(a.email)}</a></p>${a.skills ? `<p><strong>Habilidades:</strong> ${e(a.skills)}</p>` : ""}${a.bio ? `<p><strong>Sobre:</strong> ${e(a.bio)}</p>` : ""}${a.accessibility ? `<p><strong>Acessibilidade:</strong> ${e(a.accessibility)}</p>` : ""}${a.message ? `<p><strong>Mensagem:</strong> ${e(a.message)}</p>` : ""}<div class="applicant-actions">${a.resume_name ? `<a class="text-link" href="/api/applications/${a.id}/resume">Baixar currículo ↓</a>` : ""}<label for="status-${a.id}">Etapa</label><select id="status-${a.id}" data-action="application-status" data-id="${a.id}">${["sent", "reviewing", "interview", "rejected"].map((s) => `<option value="${s}" ${a.status === s ? "selected" : ""}>${statusLabel[s]}</option>`).join("")}</select></div></article>`).join("")}</div><aside class="panel"><h2>Sobre esta vaga</h2><p>${e(job.location)} · ${e(job.workplace)}</p><p>${status(job.status)}</p><a class="text-link" href="/vagas/${id}" data-link>Ver publicação →</a></aside></div>` : empty("Nenhuma candidatura por enquanto", "Quando alguém se candidatar, o perfil aparecerá aqui.")}</div></div>`,
+    `<div class="page-shell"><div class="container"><div class="crumb"><a href="/painel" data-link>Meu painel</a> / Candidaturas</div><div class="page-heading"><div><span class="eyebrow">${e(job.company)}</span><h1>Candidaturas para ${e(job.title)}</h1><p class="muted">${rows.length} pessoa${rows.length === 1 ? "" : "s"} se candidatou${rows.length === 1 ? "" : "ram"}.</p></div><a class="button-outline" href="/vagas/${id}/editar" data-link>Editar vaga</a></div>${rows.length ? `<div class="content-grid"><div class="panel"><h2>Candidatos</h2>${rows.map((a) => `<article class="applicant"><div class="applicant-head"><div><h3>${e(a.name)}</h3><span class="muted">${e(a.headline || a.location || "Perfil de candidato")}</span></div>${status(a.status)}</div><p><strong>E-mail:</strong> <a class="text-link" href="mailto:${e(a.email)}">${e(a.email)}</a></p>${a.skills ? `<p><strong>Habilidades:</strong> ${e(a.skills)}</p>` : ""}${a.bio ? `<p><strong>Sobre:</strong> ${e(a.bio)}</p>` : ""}${a.accessibility ? `<p><strong>Acessibilidade:</strong> ${e(a.accessibility)}</p>` : ""}${a.message ? `<p><strong>Mensagem:</strong> ${e(a.message)}</p>` : ""}<div class="applicant-actions">${a.resume_name ? `<a class="text-link" ${resumeAttributes(demo.resume(a.id))}>Baixar currículo ↓</a>` : ""}<label for="status-${a.id}">Etapa</label><select id="status-${a.id}" data-action="application-status" data-id="${a.id}">${["sent", "reviewing", "interview", "rejected"].map((s) => `<option value="${s}" ${a.status === s ? "selected" : ""}>${statusLabel[s]}</option>`).join("")}</select></div></article>`).join("")}</div><aside class="panel"><h2>Sobre esta vaga</h2><p>${e(job.location)} · ${e(job.workplace)}</p><p>${status(job.status)}</p><a class="text-link" href="/vagas/${id}" data-link>Ver publicação →</a></aside></div>` : empty("Nenhuma candidatura por enquanto", "Quando alguém se candidatar, o perfil aparecerá aqui.")}</div></div>`,
   );
 }
 const notFound = () =>
   shell(
     `<div class="page-shell"><div class="container">${empty("Página não encontrada", "O endereço pode ter mudado. Volte para a página inicial.", '<a class="button" href="/" data-link>Ir para o início</a>', "h1")}</div></div>`,
   );
-function adaptDemoLinks() {
-  if (!isDemo) return;
+function adaptRouteLinks() {
   app.querySelectorAll('a[data-link][href^="/"]').forEach((link) => {
     link.setAttribute("href", href(link.getAttribute("href")));
   });
@@ -422,7 +415,6 @@ async function render(focusTarget) {
   try {
     let html;
     if (p === "/") html = await landing();
-    else if (isDemo && !publicJobDetail && p !== "/vagas" && p !== "/candidaturas") html = notFound();
     else if (p === "/entrar" || p === "/cadastro") html = auth(p.slice(1));
     else if (p === "/vagas") html = await jobsPage();
     else if (p === "/painel") html = await dashboard();
@@ -438,7 +430,7 @@ async function render(focusTarget) {
     if (version !== renderVersion || typeof html !== "string") return;
     mainHadFocus = document.activeElement === app.querySelector("main");
     app.innerHTML = html;
-    adaptDemoLinks();
+    adaptRouteLinks();
     const label =
       {
         "/": "Seu próximo passo começa aqui",
@@ -472,13 +464,13 @@ async function render(focusTarget) {
         ? '<a class="button" href="/vagas" data-link>Ver vagas</a>'
         : '<button class="button" type="button" data-retry-jobs>Tentar novamente</button>';
       app.innerHTML = shell(`<div class="page-shell"><div class="container">${empty(title, message, action, "h1")}</div></div>`);
-      adaptDemoLinks();
+      adaptRouteLinks();
       document.title = `${title} | LunoJob`;
       finish();
       return;
     }
     app.innerHTML = notFound();
-    adaptDemoLinks();
+    adaptRouteLinks();
     document.title = "Página não encontrada | LunoJob";
     finish();
     toast(err.message);
@@ -531,18 +523,12 @@ document.addEventListener("click", async (ev) => {
   const action = ev.target.closest("[data-action]");
   if (!action) return;
   try {
-    if (action.dataset.action === "demo-start") {
-      ({ user } = await post("/demo-start", {}));
-      navigate(`/vagas/${action.dataset.id}?apply=1`);
-      return;
-    }
     if (action.dataset.action === "logout") {
       if (unsaved() && !confirm("Sair sem salvar as alterações?")) return;
-      if (isDemo && !confirm("Reiniciar e apagar as candidaturas simuladas desta aba?")) return;
       await post("/logout", {});
       user = null;
       navigate("/");
-      toast(isDemo ? "Demonstração reiniciada." : "Você saiu da sua conta.");
+      toast("Você saiu da sua conta.");
     }
     if (action.dataset.action === "withdraw") {
       if (!confirm("Retirar esta candidatura?")) return;
@@ -650,7 +636,14 @@ document.addEventListener("change", async (ev) => {
         });
         user = u;
         const download = document.getElementById("resume-download");
-        if (download) download.hidden = false;
+        if (download) {
+          const resume = demo.resume();
+          if (resume) {
+            download.href = resume.href;
+            download.download = resume.name;
+            download.hidden = false;
+          }
+        }
         if (resumeStatus) resumeStatus.textContent = `Currículo anexado: ${u.resumeName}`;
         else {
           toast("Currículo enviado.");
@@ -698,14 +691,14 @@ document.addEventListener("submit", async (ev) => {
       user = data.user;
       const jobId = applicationJobId();
       navigate(jobId && user.role === "candidate" ? `/vagas/${jobId}?apply=1` : "/painel");
-      toast(register ? "Conta criada com sucesso." : "Bem-vindo de volta!");
+      toast(register ? "Cadastro simulado. Você já pode explorar seu painel." : "Bem-vindo de volta!");
     }
     if (form.id === "apply-form") {
       await post("/applications", {
         jobId: Number(form.dataset.id),
       });
       navigate(`/vagas/${form.dataset.id}`);
-      toast("Candidatura enviada.");
+      toast("Candidatura simulada nesta aba.");
     }
     if (form.id === "profile-form") {
       if (form.dataset.step) {
