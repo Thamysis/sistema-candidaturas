@@ -39,7 +39,7 @@ Os dados ficam em `data/lunojob.sqlite`, ignorado pelo Git. Para produção, con
 npm test
 ```
 
-O teste cobre publicação e candidatura pela API. A verificação em navegador da demonstração e do perfil está descrita no [PDF complementar](output/pdf/LunoJob-documento-complementar.pdf).
+O teste cobre publicação e candidatura pela API. A verificação em navegador da demonstração e do perfil está descrita no [PDF complementar](output/pdf/LunoJob-documento-complementar-com-Figma.pdf).
 
 ## Avaliação com o público-alvo
 
