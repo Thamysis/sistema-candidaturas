@@ -1,5 +1,14 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "dist/site",
+  "functions": {
+    "api/lunojob.js": { "includeFiles": "seed/presentation.sql" }
+  },
+  "rewrites": [
+    { "source": "/api/:route*", "destination": "/api/lunojob?__lunoRoute=:route*" },
+    { "source": "/:page(entrar|cadastro|painel|perfil|candidaturas)", "destination": "/index.html" },
+    { "source": "/vagas/:route*", "destination": "/index.html" }
+  ]
 }

@@ -142,10 +142,6 @@ body.high-contrast .footer-inner .brand { color: #fff; }
     outline: 3px solid Highlight !important;
   }
 }
-.job-photo { margin: 0 0 20px; }
-.job-photo img { display: block; width: 100%; height: auto; border-radius: 12px; }
-.job-photo figcaption { color: var(--muted); font-size: .8rem; text-align: right; }
-
 .nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .25em; }
 .search-summary { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; margin-bottom: 1rem; }
 .search-summary p { margin: 0; }
@@ -325,7 +321,7 @@ body.high-contrast .float-card { background: #202d39; }
 
 .landing-split .section-head, .landing-benefits { margin: 0; }
 .landing-access { background: var(--sky); }
-.landing-benefits { padding-inline-start: 1.5rem; }
+.landing-benefits { padding-inline-start: 1.5rem; overflow-wrap: anywhere; }
 .landing-benefits li + li { margin-top: 1rem; }
 .landing-benefits p { margin: .25rem 0 0; color: var(--muted); }
 .landing-faq details { border-bottom: 1px solid var(--line); }
@@ -351,7 +347,6 @@ body.high-contrast .float-card { background: #202d39; }
 .application-shell { max-inline-size: 42rem; }
 .application-shell input[type="file"] { max-inline-size: 100%; }
 .application-shell .form-actions { flex-wrap: wrap; }
-.landing-process { margin-block-end: 1.5rem; }
 
 [hidden] { display: none !important; }
 body { font-size: 1.125rem; }
@@ -360,12 +355,6 @@ a, button, input, select, summary { touch-action: manipulation; }
 .hero-grid { overflow-wrap: anywhere; }
 .a11y-toolbar, .form-actions, .applicant-head { flex-wrap: wrap; }
 .a11y-toolbar > * { max-inline-size: 100%; }
-.demo-banner {
-  margin: 0;
-  padding: .65rem max(1rem, calc((100% - 1160px) / 2));
-  background: var(--sky);
-  border-bottom: 1px solid var(--line);
-}
 .wizard-tabs {
   display: flex;
   flex-wrap: wrap;
