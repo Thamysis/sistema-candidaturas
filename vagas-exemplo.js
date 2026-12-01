@@ -1,0 +1,133 @@
+const sampleDate = "2026-11-27T14:00:00Z";
+
+export const sampleJobs = [
+  {
+    id: 1, recruiter_id: 2, title: "Assistente de atendimento em biblioteca", company: "Biblioteca Horizonte",
+    location: "São Paulo, SP", workplace: "Presencial", contract: "CLT", image: "biblioteca",
+    description: "Receba visitantes, oriente o cadastro na biblioteca e organize reservas de livros. A jornada é de 30 horas, de segunda a sexta. A equipe usa um roteiro escrito para orientar os atendimentos.",
+    requirements: "Ensino médio completo. Familiaridade com e-mail e planilhas simples. Experiência em biblioteca é opcional.",
+    accessibility: "Há entrada sem degraus e banheiro acessível. A seleção pode ser feita por entrevista remota ou presencial. As etapas e a duração da entrevista são informadas antes do encontro.",
+  },
+  {
+    id: 2, recruiter_id: 2, title: "Auxiliar de catalogação digital", company: "Acervo Vereda",
+    location: "Campinas, SP", workplace: "Remoto", contract: "CLT",
+    description: "Revise títulos e descrições de documentos em uma coleção digital. A equipe divide o trabalho em lotes semanais e oferece treinamento inicial com exemplos preenchidos.",
+    requirements: "Ensino médio completo. Leitura atenta e experiência básica com edição de textos.",
+    accessibility: "As instruções são enviadas por escrito. A conversa inicial pode ser feita por texto e o teste prático pode ser realizado com tempo adicional.",
+  },
+  {
+    id: 3, recruiter_id: 2, title: "Apoio a oficinas culturais", company: "Biblioteca Horizonte",
+    location: "São Paulo, SP", workplace: "Híbrido", contract: "Estágio",
+    description: "Apoie inscrições, prepare materiais para oficinas e atualize a agenda. A parte presencial acontece em dois dias da semana.",
+    requirements: "Estar cursando ensino superior e ter disponibilidade à tarde.",
+    accessibility: "A programação e as instruções são enviadas antes da seleção. A sala tem acesso por elevador.",
+  },
+  {
+    id: 100, title: "Agente de empréstimo e devolução", location: "São Paulo, SP", workplace: "Presencial", contract: "CLT",
+    description: "Registre devoluções, confira prazos e ajude visitantes a localizar livros reservados no balcão de empréstimos.",
+    requirements: "Ensino médio completo e atenção a registros. O sistema de acervo será apresentado no treinamento.",
+    accessibility: "O balcão tem uma seção rebaixada. O treinamento pode ser dividido em blocos com roteiro escrito.",
+  },
+  {
+    id: 101, title: "Assistente de acessibilidade em eventos", location: "São Paulo, SP", workplace: "Híbrido", contract: "CLT",
+    description: "Mapeie as necessidades informadas na inscrição, confirme os recursos disponíveis e atualize as orientações das equipes de eventos.",
+    requirements: "Experiência em organização de eventos ou atendimento. Conhecimento de acessibilidade cultural é desejável.",
+    accessibility: "A atividade prática pode ser respondida por escrito. As etapas e os horários são combinados com antecedência.",
+  },
+  {
+    id: 102, title: "Revisão de materiais em linguagem simples", location: "São Paulo, SP", workplace: "Remoto", contract: "PJ",
+    description: "Revise guias de uso e comunicados da biblioteca para deixar títulos, frases e instruções mais claros.",
+    requirements: "Experiência em revisão textual. Envie exemplos fictícios ou públicos de textos que você revisou.",
+    accessibility: "A conversa inicial pode acontecer por mensagem. O material do teste é entregue em formato editável.",
+  },
+  {
+    id: 103, title: "Assistente de programação cultural", location: "Santo André, SP", workplace: "Híbrido", contract: "CLT",
+    description: "Atualize a agenda mensal, acompanhe inscrições e converse com responsáveis por clubes de leitura e oficinas abertas.",
+    requirements: "Experiência com calendário compartilhado e boa organização. Produção cultural é um diferencial.",
+    accessibility: "As reuniões têm pauta prévia e registro escrito. A entrevista pode ser remota.",
+  },
+  {
+    id: 104, title: "Apoio a clubes de leitura", location: "Campinas, SP", workplace: "Presencial", contract: "Estágio",
+    description: "Separe exemplares, prepare instruções para os encontros e ajude a organizar as salas dos clubes de leitura.",
+    requirements: "Estar cursando Letras, Biblioteconomia, Pedagogia ou área afim. Disponibilidade de 20 horas por semana.",
+    accessibility: "As salas ficam no térreo. É possível visitar o espaço antes de iniciar as atividades.",
+  },
+  {
+    id: 105, title: "Auxiliar de preservação de acervo", location: "Guarulhos, SP", workplace: "Presencial", contract: "CLT",
+    description: "Inspecione capas, registre danos em livros e organize os exemplares que precisam de pequenos reparos.",
+    requirements: "Ensino médio completo e atenção a detalhes. A biblioteca oferece orientação sobre preservação.",
+    accessibility: "A bancada é ajustável, e as instruções são disponibilizadas com fotos e listas de verificação.",
+  },
+  {
+    id: 106, title: "Estágio em biblioteconomia", location: "São Paulo, SP", workplace: "Híbrido", contract: "Estágio",
+    description: "Apoie a classificação de obras e revise fichas de cadastro com acompanhamento de uma pessoa bibliotecária.",
+    requirements: "Estar cursando Biblioteconomia. Disponibilidade de seis horas por dia no período combinado.",
+    accessibility: "O plano de atividades é enviado antes do início e pode ser revisto com a supervisão.",
+  },
+  {
+    id: 107, title: "Assistente de comunicação cultural", location: "Campinas, SP", workplace: "Remoto", contract: "CLT",
+    description: "Escreva comunicados sobre oficinas, revise páginas de eventos e atualize o boletim mensal da biblioteca.",
+    requirements: "Experiência com comunicação digital e revisão de textos. Familiaridade com texto alternativo é desejável.",
+    accessibility: "Os exemplos do teste são enviados com antecedência. É possível apresentar o resultado em texto.",
+  },
+  {
+    id: 108, title: "Auxiliar de digitalização de documentos", location: "Osasco, SP", workplace: "Presencial", contract: "CLT",
+    description: "Prepare documentos, opere o scanner e confira se as páginas digitalizadas estão completas e legíveis.",
+    requirements: "Ensino médio e familiaridade com ferramentas de organização de arquivos. Treinamento no equipamento incluído.",
+    accessibility: "O posto pode ser adaptado para trabalho sentado. O roteiro é disponibilizado em texto e em vídeo legendado.",
+  },
+  {
+    id: 109, title: "Suporte a leitores do acervo digital", location: "São Paulo, SP", workplace: "Remoto", contract: "CLT",
+    description: "Responda dúvidas por e-mail e oriente leitores a acessar livros digitais e resolver problemas de cadastro.",
+    requirements: "Experiência em atendimento por escrito ou suporte. Familiaridade com navegadores e arquivos PDF.",
+    accessibility: "A seleção inclui uma atividade assíncrona. Os horários de atendimento são informados antes da contratação.",
+  },
+  {
+    id: 110, title: "Organização de doações de livros", location: "Diadema, SP", workplace: "Presencial", contract: "Temporário",
+    description: "Registre os lotes recebidos e separe os livros conforme o estado de conservação e a área temática.",
+    requirements: "Ensino médio e facilidade para seguir critérios de triagem. Contrato de três meses.",
+    accessibility: "A triagem tem uma lista impressa e digital de critérios. A equipe pode reorganizar tarefas que envolvem transporte de caixas.",
+  },
+  {
+    id: 111, title: "Assistente administrativo da biblioteca", location: "São Bernardo do Campo, SP", workplace: "Híbrido", contract: "CLT",
+    description: "Confira formulários, atualize planilhas de materiais e acompanhe pedidos internos até a entrega.",
+    requirements: "Experiência com rotinas administrativas e uso básico de planilhas.",
+    accessibility: "As tarefas podem ser acompanhadas em uma lista compartilhada. A entrevista pode ser dividida em duas conversas curtas.",
+  },
+  {
+    id: 112, title: "Apoio a visitas de escolas", location: "São Paulo, SP", workplace: "Presencial", contract: "Estágio",
+    description: "Receba grupos escolares, explique o roteiro da visita e prepare materiais de apoio para professores.",
+    requirements: "Cursar Pedagogia, História, Letras ou área relacionada. Disponibilidade durante manhãs ou tardes.",
+    accessibility: "Os percursos e os horários são informados na véspera. O prédio dispõe de elevador.",
+  },
+  {
+    id: 113, title: "Revisão de metadados do catálogo", location: "Jundiaí, SP", workplace: "Remoto", contract: "PJ",
+    description: "Confira nomes de autores, datas e assuntos no catálogo e registre inconsistências para a equipe de acervo.",
+    requirements: "Experiência com catalogação ou revisão de bases de dados. Entregas semanais combinadas.",
+    accessibility: "A atividade de seleção usa um conjunto pequeno de registros e permite enviar dúvidas antes da entrega.",
+  },
+  {
+    id: 114, title: "Assistente de serviços comunitários", location: "Santo André, SP", workplace: "Híbrido", contract: "CLT",
+    description: "Mantenha contato com escolas e centros comunitários e organize a participação da biblioteca em atividades do bairro.",
+    requirements: "Experiência em atendimento comunitário, educação ou produção cultural.",
+    accessibility: "O planejamento é feito por escrito, com agenda previsível e possibilidade de participar de reuniões por vídeo.",
+  },
+  {
+    id: 115, title: "Editor de materiais de formação", location: "Campinas, SP", workplace: "Remoto", contract: "PJ",
+    description: "Edite tutoriais para voluntários e crie exemplos de preenchimento para as rotinas mais usadas da biblioteca.",
+    requirements: "Experiência com produção editorial ou design instrucional e boa redação em português.",
+    accessibility: "O processo oferece entrevista por escrito. Os critérios de avaliação são enviados junto com a atividade.",
+  },
+  {
+    id: 116, title: "Apoio a oficinas de inclusão digital", location: "São Paulo, SP", workplace: "Presencial", contract: "CLT",
+    description: "Ajude participantes de oficinas a usar e-mail, navegar em serviços públicos e organizar arquivos no computador.",
+    requirements: "Familiaridade com navegação na internet e disposição para explicar tarefas passo a passo.",
+    accessibility: "As turmas são pequenas. Os materiais de oficina têm fonte ampliada e instruções em linguagem simples.",
+  },
+].map((job) => ({
+  recruiter_id: 2,
+  company: "Biblioteca Horizonte",
+  status: "open",
+  created_at: sampleDate,
+  ...job,
+}));
