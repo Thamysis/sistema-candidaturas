@@ -1,20 +1,19 @@
--- A carga usa a tabela temporária seed_passwords, preenchida pelo comando npm run seed.
+-- O carregador fornece os hashes como parâmetros SQL, sem armazenar senhas no repositório.
 -- Dados inteiramente fictícios para apresentação acadêmica.
-WITH accounts(email, name, role, company, headline, location, bio, skills) AS (
+WITH accounts(email, name, password_hash, role, company, headline, location, bio, skills) AS (
   VALUES
-    ('recrutadora@lunojob.example', 'Marina Vale', 'recruiter', 'Instituto Horizonte Cultural',
+    ('recrutadora@lunojob.example', 'Marina Vale', :recruiter_hash, 'recruiter', 'Instituto Horizonte Cultural',
      'Coordenação de pessoas', 'São Paulo, SP', 'Instituto fictício dedicado a bibliotecas e projetos culturais.', ''),
-    ('candidata@lunojob.example', 'Clara Luz', 'candidate', '',
+    ('candidata@lunojob.example', 'Clara Luz', :candidate_hash, 'candidate', '',
      'Atendimento e organização de acervos', 'São Paulo, SP',
      'Experiência em atendimento ao público e cadastro de empréstimos em projetos culturais.', 'Atendimento, planilhas, organização'),
-    ('candidato@lunojob.example', 'Rafael Couto', 'candidate', '',
+    ('candidato@lunojob.example', 'Rafael Couto', :second_hash, 'candidate', '',
      'Apoio administrativo', 'Campinas, SP',
      'Experiência em revisão de cadastros e rotinas administrativas.', 'Revisão de cadastros, edição de textos')
 )
 INSERT INTO users (email, name, password_hash, role, company, headline, location, bio, skills)
-SELECT a.email, a.name, p.password_hash, a.role, a.company, a.headline, a.location, a.bio, a.skills
-FROM accounts AS a
-JOIN temp.seed_passwords AS p ON p.email = a.email;
+SELECT a.email, a.name, a.password_hash, a.role, a.company, a.headline, a.location, a.bio, a.skills
+FROM accounts AS a;
 
 WITH openings(title, location, workplace, contract, description, requirements, accessibility) AS (
   VALUES

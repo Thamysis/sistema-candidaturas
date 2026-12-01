@@ -13,11 +13,11 @@ python -m http.server 3031 --directory dist
 
 Abra <http://localhost:3031/>. Use **Explorar vagas**, abra **Assistente de atendimento**, consulte os requisitos, selecione **Continuar na demonstração**, confirme o envio e abra **Ver minhas candidaturas**.
 
-`vercel.json` configura a publicação de `dist/` na Vercel. Esse build oferece o fluxo simulado. Para a apresentação com contas, vagas e candidaturas no banco, use a aplicação Node.js descrita abaixo.
+O comando `npm run build` gera o pacote estático opcional em `dist/`. O deploy da Vercel usa outro comando e serve a aplicação completa com o banco Turso.
 
 ## Executar
 
-Requer Node.js 22.13 ou superior. Não há dependências externas.
+Requer Node.js 22.13 ou superior. Use `npm ci` após clonar ou atualizar o repositório para instalar as dependências.
 
 ```powershell
 npm start
@@ -42,12 +42,20 @@ O seed cria senhas exclusivas para as contas fictícias e mostra o caminho do ar
 2. Busque **Assistente de atendimento em biblioteca** e envie uma nova candidatura.
 3. Entre como Marina Vale, abra as candidaturas dessa vaga e avance a candidatura de Clara para outra etapa. Já existe uma candidatura fictícia em entrevista.
 
-## Publicar a versão completa
+## Publicar a versão completa na Vercel
 
-1. Envie a branch do projeto ao GitHub e escolha um serviço **Node.js com disco persistente**. Use Node.js 22.13 ou superior. Pode usar um serviço Web da Render com disco, que exige um plano pago. [Documentação da Render](https://render.com/docs/disks)
-2. Monte o disco no serviço, por exemplo em `/var/data`, e defina `LUNO_DB_PATH=/var/data/lunojob.sqlite` e `NODE_ENV=production`. Use o HTTPS oferecido pela hospedagem.
-3. Configure `npm run seed && npm start` como comando de inicialização. O seed precisa executar no serviço, com o disco montado. O mesmo comando inicia o servidor nas próximas publicações sem duplicar a carga.
-4. Abra o endereço HTTPS do serviço e verifique cadastro, entrada e lista de vagas. Obtenha os acessos fictícios no arquivo indicado no log de inicialização, pelo terminal do próprio serviço. O banco hospedado recebe uma carga própria e gera acessos diferentes do ambiente local.
+1. No [painel Turso](https://app.turso.tech/), abra **Databases** e crie um banco para a LunoJob. Anote o motor escolhido (**Turso** ou **libSQL**). Abra os dados de conexão do banco e gere um token de acesso ao banco com permissão de escrita. [Integração da Vercel com o Turso](https://docs.turso.tech/integrations/vercel)
+2. No projeto da Vercel, abra **Settings → Environment Variables** e configure as variáveis no ambiente correspondente ao deploy. Use **Production** para o endereço principal e **Preview** se quiser testar a branch antes de mesclar.
+
+   | Variável | Valor |
+   | --- | --- |
+   | `TURSO_DATABASE_URL` | URL de conexão do banco da LunoJob |
+   | `TURSO_AUTH_TOKEN` | Token desse banco, com escrita |
+   | `TURSO_ENGINE` | `turso` para o motor Turso ou `libsql` para o motor libSQL |
+   | `LUNO_SEED_PASSWORD` | Senha inicial escolhida para as três contas fictícias. Use 12 a 128 caracteres, com letras maiúsculas, minúsculas, número e símbolo. |
+
+3. Envie o código ao GitHub. Para o endereço principal, use a branch de produção configurada na Vercel. Se o código já foi publicado antes de definir as variáveis, execute **Redeploy** para incorporá-las. O `vercel.json` usa `npm run build:vercel` e `dist/site`.
+4. Abra o endereço do deploy e acesse `/api/jobs`. A primeira chamada inicializa as tabelas e o seed. Depois, abra a página inicial e entre com `candidata@lunojob.example` ou `recrutadora@lunojob.example`, usando a senha de apresentação que você configurou. O seed é aplicado uma vez por banco e as contas locais continuam separadas.
 
 ## Fluxos
 
@@ -67,7 +75,7 @@ O teste cobre publicação e candidatura pela API. A verificação em navegador 
 
 ## Avaliação com o público-alvo
 
-1. Convide pelo menos uma pessoa do público-alvo e combine como o grupo acompanhará a sessão. Use a demonstração e peça autorização antes de capturar a tela.
-2. Peça à pessoa que encontre a vaga de atendimento, descubra como a entrevista pode ser feita, envie uma candidatura simulada e encontre a confirmação. Ofereça a possibilidade de usar tamanho do texto, contraste ou VLibras conforme a preferência.
+1. Convide pelo menos uma pessoa do público-alvo e combine como o grupo acompanhará a sessão. Use a aplicação com as contas fictícias e peça autorização antes de capturar a tela.
+2. Peça à pessoa que encontre a vaga de atendimento, descubra como a entrevista pode ser feita, envie uma candidatura a uma vaga fictícia e encontre a confirmação. Ofereça a possibilidade de usar tamanho do texto, contraste ou VLibras conforme a preferência.
 3. Registre se a pessoa concluiu cada parte sozinha, com ajuda ou se encontrou uma barreira. Anote em qual tela ocorreu, o que a pessoa tentou fazer e o que ela sugeriu. Registre apenas as informações necessárias, com consentimento.
 4. Envie os formulários oficiais do participante e do grupo e a captura solicitada até **08/12/2026**. Atualize a declaração no PDF com o nível de autonomia realmente observado.

@@ -8,7 +8,14 @@
     "seed": "node server.js --seed",
     "build": "node build-demo.js",
     "dev": "node --watch server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "build:vercel": "node build-vercel.js"
   },
-  "engines": { "node": ">=22.13.0" }
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@libsql/client": "0.18.0",
+    "@tursodatabase/serverless": "1.4.1"
+  }
 }
