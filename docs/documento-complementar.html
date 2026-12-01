@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>LunoJob | Documento complementar de acessibilidade</title>
+  <style>
+    @page { size: A4; margin: 17mm 19mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 172mm; padding: 0; font: 10.5pt/1.48 Arial, sans-serif; color: #17283e; }
+    .sheet + .sheet { break-before: page; }
+    .eyebrow { margin: 0 0 .65rem; color: #493493; font-size: 9pt; font-weight: bold; letter-spacing: .07em; text-transform: uppercase; }
+    h1, h2, h3 { margin: 0 0 .45rem; line-height: 1.2; break-after: avoid; }
+    h1 { font-size: 29pt; }
+    h2 { font-size: 20pt; }
+    h3 { margin-top: 1.15rem; font-size: 12.5pt; }
+    .subhead { margin-top: 1.15rem; font-size: 12.5pt; }
+    p { margin: 0 0 .65rem; }
+    ol, ul { margin: .4rem 0 0; padding-left: 1.5rem; }
+    li { margin-bottom: .42rem; }
+    a { color: #493493; text-underline-offset: .15em; }
+    .band { margin: 1rem 0; padding: .75rem .85rem; background: #f2efff; border-left: 3pt solid #5943ad; }
+    .band p:last-child, .band li:last-child { margin-bottom: 0; }
+    .sources { font-size: 9.5pt; }
+    @media screen { body { padding: 2rem 1rem; } .sheet + .sheet { margin-top: 2.5rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <section class="sheet" aria-labelledby="cover">
+    <p class="eyebrow">Projeto final de Acessibilidade • 01/12/2026</p>
+    <h1 id="cover">LunoJob</h1>
+    <p>Documento complementar do fluxo de candidatura</p>
+    <h2 class="subhead">Contexto e público-alvo</h2>
+    <p>A LunoJob conecta pessoas que procuram trabalho a oportunidades e facilita o acompanhamento de candidaturas. O público-alvo inclui pessoas idosas e autistas. As referências editáveis disponíveis apontam necessidades de previsibilidade, instruções visíveis, formulários divididos em etapas e mensagens de erro com orientação para corrigir o problema.</p>
+    <h2 class="subhead">Fluxo para avaliação</h2>
+    <ol>
+      <li>Na página inicial, selecione <strong>Explorar vagas</strong>.</li>
+      <li>Busque por <strong>atendimento</strong> e abra <strong>Assistente de atendimento</strong>, da Biblioteca Horizonte.</li>
+      <li>Abra <strong>Requisitos da vaga</strong> e leia a seção <strong>Acessibilidade e adaptações</strong>. A descrição informa como a seleção pode ser realizada e quando serão comunicadas as etapas.</li>
+      <li>Selecione <strong>Continuar na demonstração</strong>. Na revisão, confira o cargo e a empresa e selecione <strong>Enviar candidatura</strong>.</li>
+      <li>Leia a confirmação na página da vaga. Selecione <strong>Ver minhas candidaturas</strong> e confirme a etapa <strong>Enviada</strong>.</li>
+    </ol>
+    <h2 class="subhead">Conteúdo e funcionamento</h2>
+    <p>A demonstração oferece duas vagas com descrições, requisitos e adaptações próprios. As empresas são fictícias e o registro de candidatura fica na sessão da aba. A aplicação com conta retoma a vaga escolhida após o cadastro ou login e permite anexar currículo opcional em PDF, DOC ou DOCX de até 2 MB.</p>
+    <p>A foto ilustrativa da página inicial tem texto alternativo e crédito no rodapé. A imagem é de <a href="https://unsplash.com/photos/QckxruozjRg">Annie Spratt, no Unsplash</a>.</p>
+    <h2 class="subhead">Identidade visual e revisão do protótipo</h2>
+    <p>As referências editáveis disponíveis usam azul nas telas anteriores de cadastro e perfil do InfoJobs e currículo do LinkedIn. A LunoJob padroniza cabeçalho, menu, rodapé e controles em azul-marinho e lilás. A revisão remove a numeração “Página 2 de 3” e identifica a ação final como “Enviar candidatura”. O perfil conserva quatro blocos com progresso visível e confirma o salvamento ao avançar ou concluir. Essas mudanças foram implementadas com apoio do Codex.</p>
+    <p>A comparação abrange as três telas editáveis disponíveis. A conferência com o arquivo publicado no Figma e os demais materiais anteriores depende do acesso a esses arquivos.</p>
+  </section>
+  <section class="sheet" aria-labelledby="access">
+    <p class="eyebrow">LunoJob • Documento complementar</p>
+    <h2 id="access">Acessibilidade na interface</h2>
+    <h3>Ferramentas visíveis</h3>
+    <p>Os botões A− e A+ ajustam o texto de 100% a 200% em passos de 10%. O botão Alto Contraste alterna para uma paleta de fundo escuro com texto claro. O navegador guarda essas preferências. O botão oficial do VLibras abre a tradução automática para Libras e depende da disponibilidade do serviço.</p>
+    <h3>WAI-ARIA</h3>
+    <ul>
+      <li><strong>Menu móvel.</strong> <code>aria-expanded</code> informa o estado do menu e <code>aria-controls</code> aponta para a área controlada. Escape fecha o menu aberto e devolve o foco ao botão.</li>
+      <li><strong>Requisitos da vaga.</strong> O botão usa <code>aria-expanded</code> e <code>aria-controls</code>. O painel recolhido tem <code>hidden</code> para sair da navegação e da árvore de acessibilidade.</li>
+      <li><strong>Alto contraste e perfil.</strong> <code>aria-pressed</code> informa se o contraste está ativo e <code>aria-current="step"</code> identifica a etapa do perfil. <code>aria-describedby</code> vincula instruções e erros aos campos e <code>aria-invalid</code> sinaliza entradas que precisam de correção.</li>
+      <li><strong>Mensagens.</strong> <code>role="status"</code> anuncia mudanças de escala, salvamento e carregamento do currículo. <code>role="alert"</code> sinaliza erros de operação.</li>
+    </ul>
+    <h3>Critérios da WCAG 2.2 abordados</h3>
+    <ul>
+      <li><strong>Percepção.</strong> 1.1.1 alternativas textuais, 1.4.3 contraste mínimo, 1.4.4 ampliação de texto, 1.4.10 redistribuição e 1.4.11 contraste de componentes.</li>
+      <li><strong>Operação.</strong> 2.1.1 teclado, 2.4.1 salto de blocos, 2.4.2 título de página, 2.4.3 ordem de foco, 2.4.7 foco visível e 2.4.11 foco sem obstrução.</li>
+      <li><strong>Compreensão.</strong> 3.1.1 idioma da página, 3.2.3 navegação consistente, 3.3.1 identificação de erros, 3.3.2 rótulos e instruções e 3.3.3 sugestões de correção.</li>
+      <li><strong>Compatibilidade.</strong> 4.1.2 nome, função e valor e 4.1.3 mensagens de status. Os botões operam com Enter e Espaço. Setas operam os seletores e rádios nativos.</li>
+    </ul>
+    <p class="sources"><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2, do W3C</a> · <a href="https://vlibras.gov.br/doc/widget/installation/webpageintegration.html">Documentação do VLibras</a></p>
+  </section>
+  <section class="sheet" aria-labelledby="validation">
+    <p class="eyebrow">LunoJob • Documento complementar</p>
+    <h2 id="validation">Implementação e validação</h2>
+    <h3>Tecnologias e instruções dadas à IA</h3>
+    <p>HTML, CSS e JavaScript compõem o front-end. A aplicação com conta usa Node.js e SQLite. A demonstração usa armazenamento de sessão no navegador. A interface integra VLibras, DM Sans e Manrope. Os testes de navegador usaram Playwright e axe-core.</p>
+    <p>A instrução desta revisão ao OpenAI Codex foi “Revise e faça o que está faltando TUDO” e “go all”, em referência ao checklist da disciplina. Interações anteriores registradas no PDF do projeto pediram restaurar a paleta anterior, ampliar a página inicial, centralizar as colunas de autenticação no desktop e corrigir a visibilidade do cabeçalho e do botão de mostrar senha em alto contraste.</p>
+    <h3>Resultados dos testes</h3>
+    <ul>
+      <li>A API aceitou o login das contas fictícias de candidato e recrutador, rejeitou tentativas com senha incorreta e encerrou o acesso ao sair. No Chrome, o fluxo autenticado passou por publicar e buscar vaga, salvar perfil, anexar e baixar currículo, enviar e retirar candidatura e atualizar a etapa com foco preservado.</li>
+      <li>Cinco telas foram verificadas em 320, 375, 768, 1024 e 1440 px, com texto a 100% e 200%, sem rolagem horizontal. O axe-core não apontou violações da seleção de regras WCAG A/AA nas cinco telas amostradas, com verificações adicionais em alto contraste. O widget externo ficou fora dessa varredura.</li>
+      <li>Na demonstração, o teclado permitiu buscar, revisar e acompanhar. Escape fechou o menu e restaurou o foco. O botão oficial do VLibras abriu o painel com Enter em 320 px. A qualidade da tradução e o comportamento com leitor de tela ainda precisam de avaliação.</li>
+      <li>Contrastes medidos: texto principal 14,24:1, texto secundário 7,35:1, botão principal 7,42:1, texto do botão em alto contraste 13,67:1 e borda do campo sobre branco 4,76:1.</li>
+    </ul>
+    <div class="band">
+      <h3 style="margin-top:0">Declaração sobre o nível de uso</h3>
+      <p>O fluxo pôde ser concluído em verificação técnica com teclado e texto ampliado. O grau de autonomia de pessoas idosas e autistas permanece indeterminado. A avaliação com pelo menos uma pessoa do público-alvo deve registrar conclusão com ou sem ajuda, dificuldades observadas e a relação com os desafios das entregas anteriores. O grupo deve acompanhar a sessão e entregar os dois formulários oficiais e o registro solicitado até 08/12/2026.</p>
+    </div>
+    <h3>Links para avaliação</h3>
+    <p><strong>Aplicação atualizada.</strong> Pacote estático pronto. O endereço público existente ainda apresenta a versão anterior.</p>
+    <p><a href="https://www.figma.com/design/pXoJJgB4i7cTTMF5NEfaxq/COPIA---Prototipando-Solu%C3%A7%C3%B5es---Pessoas-idosas--dificuldades-e-implica%C3%A7%C3%B5es-para-o-design--Copy-?node-id=0-1&amp;p=f">Abrir o projeto no Figma</a>. A permissão de visualização pelo link ainda precisa ser confirmada.</p>
+  </section>
+</main>
+</body>
+</html>
