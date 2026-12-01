@@ -21,7 +21,12 @@ test("visitante lê vagas, e o login exige a combinação fictícia do README", 
   const { demo, send } = fixture();
   const readme = await readFile(new URL("README.md", import.meta.url), "utf8");
   assert.ok(readme.includes(candidate.email) && readme.includes(candidate.password));
-  assert.equal((await demo.api("/jobs")).jobs.length, 3);
+  const { jobs } = await demo.api("/jobs");
+  assert.equal(jobs.length, 20);
+  assert.equal(new Set(jobs.map((job) => job.title)).size, 20);
+  assert.ok(jobs.every((job) => job.description && job.requirements && job.accessibility));
+  const remote = await demo.api("/jobs?location=Campinas&workplace=Remoto");
+  assert.ok(remote.jobs.length > 1 && remote.jobs.every((job) => job.workplace === "Remoto" && job.location === "Campinas, SP"));
   const { job } = await demo.api("/jobs/1");
   assert.equal(job.image, "biblioteca");
   await assert.rejects(demo.api("/applications"), { status: 401 });
@@ -47,6 +52,7 @@ test("cadastro simulado abre o painel e descarta a senha digitada", async () => 
 test("recrutador e candidata percorrem a simulação na mesma aba", async () => {
   const { demo, send, storage } = fixture();
   assert.equal((await send("/login", recruiter)).user.role, "recruiter");
+  assert.equal((await demo.api("/jobs?mine=1")).jobs.length, 20);
   const { job } = await send("/jobs", {
     title: "Auxiliar cultural de teste", company: "Biblioteca Horizonte", location: "São Paulo, SP",
     workplace: "Remoto", contract: "CLT", description: "Ajude a organizar inscrições e materiais de oficinas culturais.",
@@ -63,5 +69,24 @@ test("recrutador e candidata percorrem a simulação na mesma aba", async () => 
   await send("/login", candidate);
   assert.equal((await createDemo(storage).api(`/jobs/${job.id}`)).application.status, "interview");
   const emptyStorage = fixture();
-  assert.equal((await emptyStorage.demo.api("/jobs")).jobs.length, 3);
+  assert.equal((await emptyStorage.demo.api("/jobs")).jobs.length, 20);
+});
+
+test("uma aba aberta na versão anterior recebe novas vagas e conserva publicações", async () => {
+  const { send, storage, values } = fixture();
+  await send("/login", recruiter);
+  const [[key, stored]] = values;
+  const old = JSON.parse(stored);
+  delete old.catalogVersion;
+  old.jobs = old.jobs.filter(({ id }) => id <= 3);
+  old.jobs.push({ ...old.jobs[0], id: 100, title: "Vaga criada antes da atualização" });
+  storage.setItem(key, JSON.stringify(old));
+
+  const updated = createDemo(storage);
+  const { jobs } = await updated.api("/jobs?mine=1");
+  assert.equal(jobs.length, 21);
+  assert.equal(new Set(jobs.map((job) => job.id)).size, 21);
+  assert.equal((await updated.api("/jobs/100")).job.title, "Vaga criada antes da atualização");
+  assert.ok(jobs.some((job) => job.title === "Agente de empréstimo e devolução"));
+  assert.equal((await createDemo(storage).api("/jobs?mine=1")).jobs.length, 21);
 });

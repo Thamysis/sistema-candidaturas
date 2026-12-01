@@ -6,6 +6,7 @@ const types = new Map([
   ["/index.html", ["index.html", "text/html; charset=utf-8"]],
   ["/app.js", ["app.js", "text/javascript; charset=utf-8"]],
   ["/demo.js", ["demo.js", "text/javascript; charset=utf-8"]],
+  ["/vagas-exemplo.js", ["vagas-exemplo.js", "text/javascript; charset=utf-8"]],
   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
   ["/logo.svg", ["logo.svg", "image/svg+xml"]],
   ["/assets/biblioteca.webp", ["assets/biblioteca.webp", "image/webp"]],

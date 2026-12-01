@@ -1,3 +1,5 @@
+import { sampleJobs } from "./vagas-exemplo.js";
+
 const demoPassword = "LunoJob#2026";
 const accounts = new Map([
   ["candidata@lunojob.example", 1],
@@ -6,35 +8,14 @@ const accounts = new Map([
 
 const sampleDate = "2026-11-27T14:00:00Z";
 const initialState = {
+  catalogVersion: 2,
   userId: null,
   users: [
     { id: 1, role: "candidate", name: "Clara Luz", email: "candidata@lunojob.example", headline: "Atendimento e organização de acervos", location: "São Paulo, SP" },
     { id: 2, role: "recruiter", name: "Marina Vale", email: "recrutadora@lunojob.example", company: "Biblioteca Horizonte", headline: "Coordenação de pessoas" },
     { id: 3, role: "candidate", name: "Rafael Couto", email: "rafael@lunojob.example", headline: "Apoio administrativo", location: "São Paulo, SP", skills: "Atendimento, organização" },
   ],
-  jobs: [
-    {
-      id: 1, recruiter_id: 2, title: "Assistente de atendimento em biblioteca", company: "Biblioteca Horizonte",
-      location: "São Paulo, SP", workplace: "Presencial", contract: "CLT", image: "biblioteca",
-      description: "Receba visitantes, oriente o cadastro na biblioteca e organize reservas de livros. A jornada é de 30 horas, de segunda a sexta. A equipe usa um roteiro escrito para orientar os atendimentos.",
-      requirements: "Ensino médio completo. Familiaridade com e-mail e planilhas simples. Experiência em biblioteca é opcional.",
-      accessibility: "Há entrada sem degraus e banheiro acessível. A seleção pode ser feita por entrevista remota ou presencial. As etapas e a duração da entrevista são informadas antes do encontro.",
-    },
-    {
-      id: 2, recruiter_id: 2, title: "Auxiliar de catalogação digital", company: "Acervo Vereda",
-      location: "Campinas, SP", workplace: "Remoto", contract: "CLT",
-      description: "Revise títulos e descrições de documentos em uma coleção digital. A equipe divide o trabalho em lotes semanais e oferece treinamento inicial com exemplos preenchidos.",
-      requirements: "Ensino médio completo. Leitura atenta e experiência básica com edição de textos.",
-      accessibility: "As instruções são enviadas por escrito. A conversa inicial pode ser feita por texto e o teste prático pode ser realizado com tempo adicional.",
-    },
-    {
-      id: 3, recruiter_id: 2, title: "Apoio a oficinas culturais", company: "Biblioteca Horizonte",
-      location: "São Paulo, SP", workplace: "Híbrido", contract: "Estágio",
-      description: "Apoie inscrições, prepare materiais para oficinas e atualize a agenda. A parte presencial acontece em dois dias da semana.",
-      requirements: "Estar cursando ensino superior e ter disponibilidade à tarde.",
-      accessibility: "A programação e as instruções são enviadas antes da seleção. A sala tem acesso por elevador.",
-    },
-  ].map((job) => ({ status: "open", created_at: sampleDate, ...job })),
+  jobs: sampleJobs,
   applications: [
     { id: 1, job_id: 2, candidate_id: 1, status: "reviewing", created_at: sampleDate },
     { id: 2, job_id: 1, candidate_id: 3, status: "interview", created_at: sampleDate },
@@ -75,6 +56,19 @@ export function createDemo(storage) {
     storage ??= globalThis.sessionStorage;
     state = JSON.parse(storage?.getItem(key) || "null") ?? state;
   } catch {}
+
+  if (state.catalogVersion !== initialState.catalogVersion) {
+    const addedJobs = sampleJobs.filter(({ id }) => id >= 100);
+    const used = new Set(state.jobs.map(({ id }) => id));
+    let alternateId = Math.max(nextId(state.jobs), nextId(sampleJobs));
+    for (const job of addedJobs) {
+      const id = used.has(job.id) ? alternateId++ : job.id;
+      state.jobs.push({ ...job, id });
+      used.add(id);
+    }
+    state.catalogVersion = initialState.catalogVersion;
+    save();
+  }
 
   function save() {
     try { storage?.setItem(key, JSON.stringify(state)); } catch {}

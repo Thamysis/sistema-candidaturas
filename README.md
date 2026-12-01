@@ -11,7 +11,7 @@ Protótipo estático de um sistema de vagas, com cadastro simulado, tela de entr
 
 O login da apresentação só aceita as contas acima. O formulário de cadastro usa dados fictícios, valida os campos e abre o painel do perfil selecionado. A senha digitada no cadastro é descartada. Ela não cria outro acesso para entrar depois de sair.
 
-Os dados de exemplo já vêm no código. Vagas criadas, candidaturas e alterações de perfil ficam na sessão da aba. Os anexos ficam apenas na memória da página. Nenhuma ação do fluxo envia dados para uma API.
+O catálogo já inclui 20 vagas fictícias abertas, todas cadastradas pela recrutadora Marina Vale. Vagas criadas, candidaturas e alterações de perfil ficam na sessão da aba. Os anexos ficam apenas na memória da página. Nenhuma ação do fluxo envia dados para uma API.
 
 ## Roteiro de apresentação
 
