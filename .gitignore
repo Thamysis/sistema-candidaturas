@@ -4,3 +4,4 @@ tmp/
 data/
 node_modules/
 dist/
+*-acesso-apresentacao-*.txt

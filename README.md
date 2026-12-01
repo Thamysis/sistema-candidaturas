@@ -2,7 +2,7 @@
 
 Plataforma de vagas com cadastro e login de candidatos e recrutadores, perfis, publicação de vagas e candidaturas. Interface em português, responsiva e com suporte a teclado.
 
-## Demonstração para avaliação
+## Demonstração estática opcional
 
 A demonstração estática usa a mesma interface de busca, vaga, revisão e acompanhamento, com duas vagas fictícias. O envio é simulado e fica na sessão da aba. O fluxo pode ser testado sem cadastro nem dados pessoais.
 
@@ -13,7 +13,7 @@ python -m http.server 3031 --directory dist
 
 Abra <http://localhost:3031/>. Use **Explorar vagas**, abra **Assistente de atendimento**, consulte os requisitos, selecione **Continuar na demonstração**, confirme o envio e abra **Ver minhas candidaturas**.
 
-`vercel.json` configura a publicação de `dist/` na Vercel. A pasta também pode ser publicada diretamente em hospedagem estática, inclusive em um subdiretório. O endereço público anterior ainda serve o protótipo InfoJobs. Após publicar esta versão, teste em uma janela privada e coloque o endereço no [documento complementar](docs/documento-complementar.html).
+`vercel.json` configura a publicação de `dist/` na Vercel. Esse build oferece o fluxo simulado. Para a apresentação com contas, vagas e candidaturas no banco, use a aplicação Node.js descrita abaixo.
 
 ## Executar
 
@@ -24,6 +24,30 @@ npm start
 ```
 
 Acesse <http://localhost:3000>. Para usar outra porta, defina a variável `PORT`.
+
+## Dados fictícios para apresentação
+
+Na pasta do projeto, execute:
+
+```powershell
+npm run seed
+npm start
+```
+
+O comando aplica [seed/presentation.sql](seed/presentation.sql) ao mesmo SQLite usado pela aplicação. Ele cria uma recrutadora, duas pessoas candidatas, três vagas abertas e duas candidaturas em etapas diferentes. Pode rodar com o servidor ativo. Repetir a carga não duplica registros nem restaura candidaturas retiradas.
+
+O seed cria senhas exclusivas para as contas fictícias e mostra o caminho do arquivo de acessos. Guarde esse arquivo no computador ou servidor da apresentação. O banco e o arquivo de acessos ficam fora do Git.
+
+1. Entre como Clara Luz e abra **Minhas candidaturas** para ver um exemplo já em análise.
+2. Busque **Assistente de atendimento em biblioteca** e envie uma nova candidatura.
+3. Entre como Marina Vale, abra as candidaturas dessa vaga e avance a candidatura de Clara para outra etapa. Já existe uma candidatura fictícia em entrevista.
+
+## Publicar a versão completa
+
+1. Envie a branch do projeto ao GitHub e escolha um serviço **Node.js com disco persistente**. Use Node.js 22.13 ou superior. Pode usar um serviço Web da Render com disco, que exige um plano pago. [Documentação da Render](https://render.com/docs/disks)
+2. Monte o disco no serviço, por exemplo em `/var/data`, e defina `LUNO_DB_PATH=/var/data/lunojob.sqlite` e `NODE_ENV=production`. Use o HTTPS oferecido pela hospedagem.
+3. Configure `npm run seed && npm start` como comando de inicialização. O seed precisa executar no serviço, com o disco montado. O mesmo comando inicia o servidor nas próximas publicações sem duplicar a carga.
+4. Abra o endereço HTTPS do serviço e verifique cadastro, entrada e lista de vagas. Obtenha os acessos fictícios no arquivo indicado no log de inicialização, pelo terminal do próprio serviço. O banco hospedado recebe uma carga própria e gera acessos diferentes do ambiente local.
 
 ## Fluxos
 

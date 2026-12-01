@@ -5,11 +5,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes, scryptSync, timingSafeEqual, createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
+import { seedPresentation } from './seed/presentation.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const dataDir = path.join(root, 'data');
-await mkdir(dataDir, { recursive: true });
-const db = new DatabaseSync(process.env.LUNO_DB_PATH || path.join(dataDir, 'lunojob.sqlite'));
+const databasePath = process.env.LUNO_DB_PATH || path.join(root, 'data', 'lunojob.sqlite');
+if (databasePath !== ':memory:') await mkdir(path.dirname(databasePath), { recursive: true });
+const db = new DatabaseSync(databasePath);
+db.exec('PRAGMA busy_timeout=5000');
 db.exec(`PRAGMA journal_mode=WAL;
 PRAGMA foreign_keys=ON;
 CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('candidate','recruiter')), company TEXT NOT NULL DEFAULT '', headline TEXT NOT NULL DEFAULT '', location TEXT NOT NULL DEFAULT '', bio TEXT NOT NULL DEFAULT '', skills TEXT NOT NULL DEFAULT '', accessibility TEXT NOT NULL DEFAULT '', resume_name TEXT NOT NULL DEFAULT '', resume_type TEXT NOT NULL DEFAULT '', resume_data BLOB, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
@@ -22,7 +24,7 @@ CREATE INDEX IF NOT EXISTS idx_apps_job ON applications(job_id);`);
 
 // Atualiza instalações novas e bancos anteriores antes de receber requisições.
 const profileColumns = ["cpf", "phone", "birthdate", "civil_status", "social_networks", "experience", "education"];
-db.exec("PRAGMA busy_timeout=5000; BEGIN IMMEDIATE");
+db.exec("BEGIN IMMEDIATE");
 try {
   const existingColumns = new Set(db.prepare("PRAGMA table_info(users)").all().map(({ name }) => name));
   for (const column of profileColumns) {
@@ -76,5 +78,13 @@ const routes = async (req,res,url,user) => {
 };
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ico':'image/x-icon'};
 const server=http.createServer(async(req,res)=>{ try { const url=new URL(req.url,`http://${req.headers.host||'localhost'}`); if(url.pathname.startsWith('/api/')) { if(!['GET','HEAD','OPTIONS'].includes(req.method)) { const origin=req.headers.origin; if(origin && new URL(origin).host!==req.headers.host) fail(403,'Origem não permitida.'); } return await routes(req,res,url,sessionUser(req)); } if(req.method!=='GET'&&req.method!=='HEAD') fail(405,'Método não permitido.'); const file=['/styles.css','/app.js','/logo.svg','/assets/equipe.webp'].includes(url.pathname)?url.pathname.slice(1):'index.html'; const full=path.join(root,file); if(!existsSync(full)) fail(404,'Arquivo não encontrado.'); const data=await readFile(full); res.writeHead(200,{'Content-Type':mime[path.extname(full)]||'application/octet-stream','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'}); res.end(req.method==='HEAD'?undefined:data); } catch(e) { if(!res.headersSent) send(res,e.status||500,{error:e.status?e.message:'Erro interno do servidor.'}); else res.end(); if(!e.status) console.error(e); } });
-if(process.env.NODE_ENV!=='test') server.listen(PORT,()=>console.log(`LunoJob em http://localhost:${PORT}`));
+if (process.argv.includes('--seed')) {
+  try {
+    seedPresentation(db, databasePath, hashPassword);
+  } finally {
+    db.close();
+  }
+} else if (process.env.NODE_ENV !== 'test') {
+  server.listen(PORT, () => console.log(`LunoJob em http://localhost:${PORT}`));
+}
 export { server, db };
