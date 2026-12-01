@@ -24,6 +24,17 @@ test('recrutador publica vaga e candidato se candidata', async () => {
     const id=job.data.job.id;
     const candidate=await call('/api/register','POST',{name:'Bia Candidata',email:'bia@example.com',password:'Senha123!',role:'candidate'});
     assert.equal(candidate.status,201);
+    const savedProfile = await call('/api/me', 'PATCH', {
+      phone: '(11) 99999-9999',
+      experience: 'Organização de acervo',
+    }, candidate.cookie);
+    assert.equal(savedProfile.status, 200);
+    assert.equal(savedProfile.data.user.phone, '(11) 99999-9999');
+    const updatedProfile = await call('/api/me', 'PATCH', { education: 'Ensino médio' }, candidate.cookie);
+    assert.equal(updatedProfile.status, 200);
+    assert.equal(updatedProfile.data.user.education, 'Ensino médio');
+    assert.equal(updatedProfile.data.user.experience, 'Organização de acervo');
+    assert.equal(updatedProfile.data.user.phone, '(11) 99999-9999');
     assert.equal((await call('/api/jobs','POST',{title:'Outra'},candidate.cookie)).status,403);
     assert.equal((await call('/api/jobs/'+id,'PATCH',{status:'closed'},candidate.cookie)).status,403);
     const apply=await call('/api/applications','POST',{jobId:id,message:'Tenho experiência em pesquisa.'},candidate.cookie);

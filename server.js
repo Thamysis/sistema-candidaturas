@@ -20,6 +20,22 @@ CREATE INDEX IF NOT EXISTS idx_jobs_status ON jobs(status,created_at);
 CREATE INDEX IF NOT EXISTS idx_apps_candidate ON applications(candidate_id);
 CREATE INDEX IF NOT EXISTS idx_apps_job ON applications(job_id);`);
 
+// Atualiza instalações novas e bancos anteriores antes de receber requisições.
+const profileColumns = ["cpf", "phone", "birthdate", "civil_status", "social_networks", "experience", "education"];
+db.exec("PRAGMA busy_timeout=5000; BEGIN IMMEDIATE");
+try {
+  const existingColumns = new Set(db.prepare("PRAGMA table_info(users)").all().map(({ name }) => name));
+  for (const column of profileColumns) {
+    if (!existingColumns.has(column)) {
+      db.exec(`ALTER TABLE users ADD COLUMN ${column} TEXT NOT NULL DEFAULT ''`);
+    }
+  }
+  db.exec("COMMIT");
+} catch (error) {
+  db.exec("ROLLBACK");
+  throw error;
+}
+
 const PORT = Number(process.env.PORT || 3000);
 const maxBody = 3 * 1024 * 1024;
 const publicUser = (u) => u && ({ id:u.id, name:u.name, email:u.email, role:u.role, company:u.company, headline:u.headline, location:u.location, bio:u.bio, skills:u.skills, accessibility:u.accessibility, resumeName:u.resume_name, createdAt:u.created_at, cpf:u.cpf, phone:u.phone, birthdate:u.birthdate, civilStatus:u.civil_status, socialNetworks:u.social_networks, experience:u.experience, education:u.education });

@@ -76,9 +76,9 @@
     <p>A instrução desta revisão ao OpenAI Codex foi “Revise e faça o que está faltando TUDO” e “go all”, em referência ao checklist da disciplina. Interações anteriores registradas no PDF do projeto pediram restaurar a paleta anterior, ampliar a página inicial, centralizar as colunas de autenticação no desktop e corrigir a visibilidade do cabeçalho e do botão de mostrar senha em alto contraste.</p>
     <h3>Resultados dos testes</h3>
     <ul>
-      <li>O teste da API passou no cenário de publicação de vaga e candidatura. No Chrome, a demonstração permitiu usar teclado na busca, abrir requisitos, revisar, enviar e acompanhar. Escape fechou o menu móvel e restaurou o foco.</li>
+      <li>A API aceitou o login das contas fictícias de candidato e recrutador, rejeitou tentativas com senha incorreta e encerrou o acesso ao sair. No Chrome, o fluxo autenticado passou por publicar e buscar vaga, salvar perfil, anexar e baixar currículo, enviar e retirar candidatura e atualizar a etapa com foco preservado.</li>
       <li>Cinco telas foram verificadas em 320, 375, 768, 1024 e 1440 px, com texto a 100% e 200%, sem rolagem horizontal. O axe-core não apontou violações da seleção de regras WCAG A/AA nas cinco telas amostradas, com verificações adicionais em alto contraste. O widget externo ficou fora dessa varredura.</li>
-      <li>O perfil foi verificado com uma API simulada, incluindo erro de formato, falha de salvamento, retorno entre etapas e erro de arquivo. O botão oficial do VLibras abriu o painel com Enter em 320 px. A qualidade da tradução e o comportamento com leitor de tela ainda precisam de avaliação.</li>
+      <li>Na demonstração, o teclado permitiu buscar, revisar e acompanhar. Escape fechou o menu e restaurou o foco. O botão oficial do VLibras abriu o painel com Enter em 320 px. A qualidade da tradução e o comportamento com leitor de tela ainda precisam de avaliação.</li>
       <li>Contrastes medidos: texto principal 14,24:1, texto secundário 7,35:1, botão principal 7,42:1, texto do botão em alto contraste 13,67:1 e borda do campo sobre branco 4,76:1.</li>
     </ul>
     <div class="band">

@@ -1,6 +1,6 @@
 const app = document.querySelector("#app");
 const isDemo = document.documentElement.hasAttribute("data-demo");
-const route = () => isDemo ? new URL(location.hash.slice(1) || "/", location.origin) : location;
+const route = () => new URL(isDemo ? location.hash.slice(1) || "/" : location.href, location.origin);
 const href = (path) => isDemo ? `#${path}` : path;
 const asset = (path) => isDemo ? `./${path}` : `/${path}`;
 let user = null;
@@ -568,17 +568,29 @@ document.addEventListener("change", async (ev) => {
     input.required = recruiter;
   }
   if (ev.target.dataset.action === "application-status") {
+    const select = ev.target;
+    if (select.dataset.pendingStatus) {
+      select.value = select.dataset.pendingStatus;
+      return;
+    }
+    const next = select.value;
+    const previous = [...select.options].find((option) => option.defaultSelected).value;
+    select.dataset.pendingStatus = next;
+    select.setAttribute("aria-busy", "true");
     try {
-      await post(
-        `/applications/${ev.target.dataset.id}`,
-        { status: ev.target.value },
-        "PATCH",
-      );
+      await post(`/applications/${select.dataset.id}`, { status: next }, "PATCH");
+      const badge = select.closest(".applicant").querySelector(".status");
+      badge.classList.replace(previous, next);
+      badge.textContent = statusLabel[next];
+      for (const option of select.options) option.defaultSelected = option.value === next;
+      select.value = next;
       toast("Etapa da candidatura atualizada.");
-      render();
     } catch (err) {
+      select.value = previous;
       toast(err.message);
-      render();
+    } finally {
+      delete select.dataset.pendingStatus;
+      select.removeAttribute("aria-busy");
     }
   }
   if (ev.target.id === "resume") {
