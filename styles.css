@@ -142,9 +142,19 @@ body.high-contrast .footer-inner .brand { color: #fff; }
     outline: 3px solid Highlight !important;
   }
 }
-.job-photo { margin: 0 0 20px; }
+.job-photo { position: relative; margin: 0 0 20px; }
 .job-photo img { display: block; width: 100%; height: auto; border-radius: 12px; }
-.job-photo figcaption { color: var(--muted); font-size: .8rem; text-align: right; }
+.job-photo figcaption { position: absolute; inset: .4rem .4rem auto auto; }
+.photo-source {
+  display: inline-grid;
+  place-items: center;
+  min-block-size: 44px;
+  padding: .25em .65em;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--paper);
+  font-size: .8rem;
+}
 
 .nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .25em; }
 .search-summary { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; margin-bottom: 1rem; }
@@ -325,7 +335,7 @@ body.high-contrast .float-card { background: #202d39; }
 
 .landing-split .section-head, .landing-benefits { margin: 0; }
 .landing-access { background: var(--sky); }
-.landing-benefits { padding-inline-start: 1.5rem; }
+.landing-benefits { padding-inline-start: 1.5rem; overflow-wrap: anywhere; }
 .landing-benefits li + li { margin-top: 1rem; }
 .landing-benefits p { margin: .25rem 0 0; color: var(--muted); }
 .landing-faq details { border-bottom: 1px solid var(--line); }

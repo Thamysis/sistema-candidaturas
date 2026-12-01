@@ -53,7 +53,7 @@ const brand = () =>
 const header = () =>
   `<header class="site-header"><div class="container header-inner">${brand()}<button class="mobile-menu" type="button" aria-label="Menu principal" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span></button><nav id="main-nav" class="nav" aria-label="Navegação principal"><a href="/vagas" data-link${route().pathname === "/vagas" ? ' aria-current="page"' : ""}>Encontrar vagas</a>${isDemo ? (user ? `<a href="/candidaturas" data-link>Minhas candidaturas</a><button class="button-quiet" type="button" data-action="logout">Reiniciar demonstração</button>` : "") : user ? `<a href="/painel" data-link>Meu painel</a><a href="/perfil" data-link>Meu perfil</a><div class="nav-actions"><button class="button-quiet" type="button" data-action="logout">Sair</button></div>` : `<div class="nav-actions"><a href="/entrar" data-link>Entrar</a><a class="button" href="/cadastro" data-link>Criar conta</a></div>`}</nav></div></header>`;
 const footer = () =>
-  `<footer class="site-footer"><div class="container footer-inner">${brand()}<span>© ${new Date().getFullYear()} LunoJob · Foto de <a class="text-link" href="https://unsplash.com/photos/QckxruozjRg">Annie Spratt no Unsplash</a></span></div></footer>`;
+  `<footer class="site-footer"><div class="container footer-inner">${brand()}<span>© ${new Date().getFullYear()} LunoJob</span></div></footer>`;
 const shell = (content) =>
   `${header()}<main id="main" tabindex="-1">${content}</main>${footer()}`;
 const empty = (title, text, button = "", heading = "h3") =>
@@ -107,8 +107,9 @@ async function landing() {
         <div class="landing-split landing-process">
           <div class="section-head"><h2>Da busca à candidatura</h2><p>Veja como a LunoJob funciona para quem procura trabalho.</p></div>
           <figure class="job-photo">
-          <img src="${asset("assets/equipe.webp")}" alt="Colegas reunidos em uma mesa de trabalho com notebooks." width="840" height="560" loading="lazy">
-        </figure>
+            <img src="${asset("assets/equipe.webp")}" alt="Colegas reunidos em uma mesa de trabalho com notebooks." width="840" height="560" loading="lazy">
+            <figcaption><a class="photo-source text-link" href="https://unsplash.com/photos/QckxruozjRg" aria-label="Unsplash, fonte da foto de Annie Spratt">Unsplash</a></figcaption>
+          </figure>
         </div>
         <ol class="feature-grid landing-steps">
           <li class="feature"><h3>Encontre vagas que combinam com você</h3><p>Filtre por palavra-chave, localização e formato de trabalho. Confira os requisitos antes de se candidatar.</p></li>
